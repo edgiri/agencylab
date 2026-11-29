@@ -83,9 +83,9 @@ export function AppShell({ children, title, actions, targets }: { children: Reac
               </span>
             )}
           </button>
-          <span className={cx('hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold', conn === 'conectado' ? 'text-basil-400' : 'text-tomato-300')} title={`Conexión ${conn}`}>
-            {conn === 'conectado' ? <Wifi size={14} /> : <WifiOff size={14} />}
-            <span className="hidden md:inline">{conn === 'conectado' ? 'En vivo' : conn}</span>
+          <span className={cx('hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold', conn === 'conectado' || conn === 'local' ? 'text-basil-400' : 'text-tomato-300')} title={conn === 'local' ? 'Demo autónoma: todo ocurre en este navegador' : `Conexión ${conn}`}>
+            {conn === 'conectado' || conn === 'local' ? <Wifi size={14} /> : <WifiOff size={14} />}
+            <span className="hidden md:inline">{conn === 'conectado' ? 'En vivo' : conn === 'local' ? 'Demo local' : conn}</span>
           </span>
         </header>
         <main className="flex-1 min-h-0 overflow-auto scrollbar-thin">

@@ -3,10 +3,11 @@ import { QRCodeSVG } from 'qrcode.react'
 import { ArrowRightLeft, BellRing, CheckCircle2, CreditCard, IceCreamCone, LogOut, Plus, Receipt, Smartphone, Users, XCircle } from 'lucide-react'
 import type { Order, State, Table, TableSession } from '@shared/types'
 import { fmtDuration, fmtMoney, orderTotal, sessionOrders, sessionTotal } from '@shared/engine'
-import { useDispatch } from '@/lib/store'
+import { appUrl, useDispatch } from '@/lib/store'
 import { ITEM_COLOR, ITEM_LABEL, SESSION_COLOR, SESSION_LABEL } from '@/lib/theme'
 import { Badge, cx, Field, Modal } from '@/lib/ui'
 import { MenuPicker } from './MenuPicker'
+import { ask } from '@/lib/confirm'
 
 export function TableDetail({ state, table, session, now, onClose }: { state: State; table: Table; session?: TableSession; now: number; onClose: () => void }) {
   const dispatch = useDispatch()
@@ -43,7 +44,7 @@ export function TableDetail({ state, table, session, now, onClose }: { state: St
   const orders = sessionOrders(state, session.id)
   const total = sessionTotal(state, session.id)
   const color = SESSION_COLOR[session.status]
-  const clientUrl = `${location.origin}/mesa/${session.code}`
+  const clientUrl = appUrl(`/mesa/${session.code}`)
   const free = state.config.tables.filter((t) => t.id !== table.id && !Object.values(state.sessions).some((s) => s.tableId === t.id && !s.closedAt))
 
   return (
@@ -122,8 +123,8 @@ export function TableDetail({ state, table, session, now, onClose }: { state: St
             </button>
             <button
               className="btn btn-danger"
-              onClick={() => {
-                if (session.status !== 'pagado' && total > 0 && !confirm('La mesa no está cobrada. ¿Cerrar de todas formas?')) return
+              onClick={async () => {
+                if (session.status !== 'pagado' && total > 0 && !(await ask('La mesa no está cobrada. ¿Cerrar de todas formas?', 'Cerrar mesa'))) return
                 dispatch({ type: 'mesa/cerrar', sessionId: session.id })
                 onClose()
               }}
@@ -147,7 +148,7 @@ export function TableDetail({ state, table, session, now, onClose }: { state: St
           </section>
 
           <p className="text-xs text-ink-500 flex items-center gap-1.5">
-            <Smartphone size={12} /> Los clientes pueden escanear el QR o entrar en <span className="font-mono">{location.host}/mesa</span> con el código {session.code}.
+            <Smartphone size={12} /> Los clientes pueden escanear el QR o entrar en <span className="font-mono">{appUrl('/mesa').replace(/^https?:\/\//, '')}</span> con el código {session.code}.
           </p>
         </div>
       )}
@@ -199,7 +200,7 @@ export function OrderCard({ order, state, now, showTable }: { order: Order; stat
             </button>
           )}
           {order.status !== 'servida' && order.status !== 'cancelada' && (
-            <button className="btn btn-ghost btn-sm" title="Cancelar comanda" onClick={() => confirm('¿Cancelar toda la comanda?') && dispatch({ type: 'comanda/cancelar', orderId: order.id })}>
+            <button className="btn btn-ghost btn-sm" title="Cancelar comanda" onClick={async () => (await ask('¿Cancelar toda la comanda?', 'Cancelar comanda')) && dispatch({ type: 'comanda/cancelar', orderId: order.id })}>
               <XCircle size={14} />
             </button>
           )}

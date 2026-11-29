@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Copy, Grid2x2, Plus, Save, Trash2, Undo2, Wand2 } from 'lucide-react'
 import { AppShell } from '@/components/AppShell'
+import { ask, notify } from '@/lib/confirm'
 import { useDispatch, useState_ } from '@/lib/store'
 import { Badge, cx, Field, Segmented, Modal } from '@/lib/ui'
 import type { Category, Rango, StaffMember, StaffRole, State, Station, Table, Thresholds, Zone, ZoneKind } from '@shared/types'
@@ -135,7 +136,7 @@ function LayoutEditor({ state }: { state: State }) {
   }
   const removeTable = () => {
     if (!selected) return
-    if (occupied.has(selected.id)) return alert('La mesa está ocupada ahora mismo. Ciérrala antes de eliminarla.')
+    if (occupied.has(selected.id)) return void notify('La mesa está ocupada ahora mismo. Ciérrala antes de eliminarla.')
     setTables((ts) => ts.filter((t) => t.id !== selected.id))
     setSel(null)
     setDirty(true)
@@ -150,7 +151,7 @@ function LayoutEditor({ state }: { state: State }) {
   }
   const removeZone = () => {
     if (!selectedZone) return
-    if (tables.some((t) => t.zoneId === selectedZone.id)) return alert('La zona tiene mesas. Muévelas o elimínalas primero.')
+    if (tables.some((t) => t.zoneId === selectedZone.id)) return void notify('La zona tiene mesas. Muévelas o elimínalas primero.')
     setZones((zs) => zs.filter((z) => z.id !== selectedZone.id))
     setSelZone(null)
     setDirty(true)
@@ -542,8 +543,8 @@ function GeneralEditor({ state }: { state: State }) {
       <div className="card p-4 mt-4">
         <div className="label mb-2">Zona de peligro</div>
         <div className="flex flex-wrap gap-2">
-          <button className="btn btn-dark btn-sm" onClick={() => confirm('¿Cargar el servicio de demostración? Sustituye las mesas y comandas actuales.') && dispatch({ type: 'sistema/demo' })}>Cargar servicio demo</button>
-          <button className="btn btn-danger btn-sm" onClick={() => confirm('¿Cerrar todas las mesas y borrar las comandas del servicio? El stock y la configuración se conservan.') && dispatch({ type: 'sistema/reset_servicio' })}>Reiniciar servicio</button>
+          <button className="btn btn-dark btn-sm" onClick={async () => (await ask('¿Cargar el servicio de demostración? Sustituye las mesas y comandas actuales.', 'Cargar demo')) && dispatch({ type: 'sistema/demo' })}>Cargar servicio demo</button>
+          <button className="btn btn-danger btn-sm" onClick={async () => (await ask('¿Cerrar todas las mesas y borrar las comandas del servicio? El stock y la configuración se conservan.', 'Reiniciar servicio')) && dispatch({ type: 'sistema/reset_servicio' })}>Reiniciar servicio</button>
         </div>
       </div>
     </div>

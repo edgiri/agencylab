@@ -258,12 +258,12 @@ function Gallery() {
           ))}
         </div>
         <figure className="card overflow-hidden">
-          <img key={cur.key} src={`/capturas/${cur.key}.jpg`} alt={`Pantalla de ${cur.label}`} className="w-full block animate-rise" loading="lazy" />
+          <img key={cur.key} src={`${import.meta.env.BASE_URL}capturas/${cur.key}.jpg`} alt={`Pantalla de ${cur.label}`} className="w-full block animate-rise" loading="lazy" />
           <figcaption className="px-4 py-3 text-sm text-ink-400 border-t border-white/[0.06]">{cur.text}</figcaption>
         </figure>
       </div>
       <figure className="card overflow-hidden mx-auto w-full max-w-[300px]">
-        <img src="/capturas/cliente.jpg" alt="App del cliente" className="w-full block" loading="lazy" />
+        <img src={`${import.meta.env.BASE_URL}capturas/cliente.jpg`} alt="App del cliente" className="w-full block" loading="lazy" />
         <figcaption className="px-4 py-3 text-sm text-ink-400 border-t border-white/[0.06]">El cliente sigue sus platos desde el móvil y llama al camarero sin instalar nada.</figcaption>
       </figure>
     </div>

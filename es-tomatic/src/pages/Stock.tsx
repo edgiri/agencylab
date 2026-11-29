@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AlertTriangle, ArrowDownToLine, ChefHat, ListChecks, Package, Pencil, Plus, Search, ShoppingCart, Trash2, TrendingDown } from 'lucide-react'
 import { AppShell } from '@/components/AppShell'
+import { ask } from '@/lib/confirm'
 import { useDispatch, useState_ } from '@/lib/store'
 import { useNow } from '@/lib/useNow'
 import { Badge, cx, Empty, Field, Modal, Segmented, Stat } from '@/lib/ui'
@@ -232,7 +233,7 @@ function IngredientModal({ state, editing, onClose }: { state: State; editing: I
         <Field label="Coste por unidad (€)"><input name="costPerUnit" type="number" step="any" className="input" defaultValue={ing.costPerUnit ?? ''} /></Field>
         <div className="col-span-2 flex justify-between pt-2">
           {ing.id ? (
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => { if (confirm('¿Eliminar el ingrediente y quitarlo de las recetas?')) { dispatch({ type: 'ingrediente/eliminar', ingredientId: ing.id }); onClose() } }}>
+            <button type="button" className="btn btn-danger btn-sm" onClick={async () => { if (await ask('¿Eliminar el ingrediente y quitarlo de las recetas?', 'Eliminar')) { dispatch({ type: 'ingrediente/eliminar', ingredientId: ing.id }); onClose() } }}>
               <Trash2 size={13} /> Eliminar
             </button>
           ) : <span />}
@@ -338,7 +339,7 @@ function Recipes({ state }: { state: State }) {
               setDraft(null)
               if (draft.id) setSelId(draft.id)
             }}
-            onDelete={() => { if (confirm('¿Eliminar el plato de la carta?')) { dispatch({ type: 'carta/eliminar', itemId: draft.id }); setDraft(null); setSelId(null) } }}
+            onDelete={async () => { if (await ask('¿Eliminar el plato de la carta?', 'Eliminar')) { dispatch({ type: 'carta/eliminar', itemId: draft.id }); setDraft(null); setSelId(null) } }}
           />
         )}
       </section>
@@ -436,7 +437,7 @@ function Purchase({ state }: { state: State }) {
           <p className="text-sm text-ink-400">Generada automáticamente: lo necesario para volver al nivel objetivo de cada ingrediente.</p>
         </div>
         <Stat label="Coste estimado" value={fmtMoney(total, state.config.currency)} sub={`${list.length} líneas · ${urgent.length} urgentes`} />
-        <button className="btn btn-success" disabled={!list.length} onClick={() => confirm('¿Marcar toda la lista como recibida y reponer al nivel objetivo?') && dispatch({ type: 'stock/compra_lista' })}>
+        <button className="btn btn-success" disabled={!list.length} onClick={async () => (await ask('¿Marcar toda la lista como recibida y reponer al nivel objetivo?', 'Todo recibido')) && dispatch({ type: 'stock/compra_lista' })}>
           <ListChecks size={15} /> Todo recibido
         </button>
       </div>

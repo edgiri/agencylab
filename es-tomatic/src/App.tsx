@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Loading } from './components/AppShell'
+import { ConfirmHost } from './lib/confirm'
 
 const Landing = lazy(() => import('./pages/Landing'))
 const Sala = lazy(() => import('./pages/Sala'))
@@ -14,6 +15,7 @@ const Cliente = lazy(() => import('./pages/Cliente'))
 export default function App() {
   return (
     <Suspense fallback={<Loading />}>
+      <ConfirmHost />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/sala" element={<Sala />} />
