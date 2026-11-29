@@ -157,7 +157,7 @@ function TableList({ views, now, onSelect }: { views: TableView[]; now: number; 
         const s = v.session!
         const color = SESSION_COLOR[s.status]
         return (
-          <button key={v.table.id} onClick={() => onSelect(v.table.id)} className="card text-left px-3 py-2.5 hover:border-line-strong transition flex items-center gap-3" style={{ borderLeft: `3px solid ${color}` }}>
+          <button key={v.table.id} onClick={() => onSelect(v.table.id)} className="card card-hover text-left px-3 py-2.5 flex items-center gap-3" style={{ borderLeft: `3px solid ${color}` }}>
             <div className="size-10 rounded-xl grid place-items-center font-bold text-sm shrink-0" style={{ background: `color-mix(in oklab, ${color} 20%, transparent)`, color }}>
               {v.table.label ? v.table.label.replace('Barra ', 'B') : v.table.number}
             </div>

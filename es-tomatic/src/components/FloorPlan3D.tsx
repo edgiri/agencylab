@@ -71,8 +71,9 @@ export function FloorPlan3D({ views, zones, selectedId, onSelect, now, fit = 1 }
     else refs.current.delete(id)
   }
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full isolate z-0">
       <Canvas
+        flat
         shadows
         dpr={[1, 1.75]}
         camera={{ position: [b.cx - b.size * 0.25 * fit, b.size * 0.85 * fit, b.cz + b.size * 1.05 * fit], fov: 36, near: 0.1, far: 300 }}
@@ -102,7 +103,7 @@ export function FloorPlan3D({ views, zones, selectedId, onSelect, now, fit = 1 }
         </Suspense>
       </Canvas>
       {/* Etiquetas DOM proyectadas desde la escena (sin portales dentro del canvas) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none isolate z-0">
         {zones.map((z) => (
           <div key={z.id} ref={bind(`zone:${z.id}`)} className="absolute left-0 top-0 will-change-transform opacity-0">
             <div className="label text-ink-400 whitespace-nowrap">{z.name}</div>
@@ -176,8 +177,9 @@ function TableLabel({ view, now }: { view: TableView; now: number }) {
 function SceneLights() {
   return (
     <>
-      <hemisphereLight intensity={0.9} color="#ffffff" groundColor="#dfe3ea" />
-      <directionalLight position={[12, 18, 8]} intensity={1.35} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004}>
+      <hemisphereLight intensity={1.1} color="#ffffff" groundColor="#e9edf2" />
+      <ambientLight intensity={0.25} />
+      <directionalLight position={[12, 18, 8]} intensity={1.1} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004}>
         <orthographicCamera attach="shadow-camera" args={[-25, 25, 25, -25, 1, 60]} />
       </directionalLight>
       <directionalLight position={[-10, 8, -6]} intensity={0.3} color="#ffffff" />
@@ -190,8 +192,8 @@ function ZoneFloor({ zone }: { zone: Zone }) {
   const cz = zone.z + zone.depth / 2
   return (
     <group>
-      <RoundedBox args={[zone.width, 0.18, zone.depth]} radius={0.12} smoothness={4} position={[cx, -0.09, cz]} receiveShadow>
-        <meshStandardMaterial color={zone.color} roughness={0.95} metalness={0} />
+      <RoundedBox args={[zone.width, 0.14, zone.depth]} radius={0.08} smoothness={4} position={[cx, -0.07, cz]} receiveShadow>
+        <meshStandardMaterial color={zone.color} emissive={zone.color} emissiveIntensity={0.55} roughness={0.95} metalness={0} />
       </RoundedBox>
       {/* Rejilla sutil */}
       <gridHelper args={[Math.max(zone.width, zone.depth), Math.max(zone.width, zone.depth), '#ffffff', '#ffffff']} position={[cx, 0.002, cz]}>
@@ -199,7 +201,7 @@ function ZoneFloor({ zone }: { zone: Zone }) {
       </gridHelper>
       {zone.kind === 'barra' && (
         <RoundedBox args={[zone.width * 0.7, 1.05, 0.7]} radius={0.08} position={[cx, 0.52, zone.z + 1]} castShadow receiveShadow>
-          <meshStandardMaterial color="#c9d2df" roughness={0.5} metalness={0.05} />
+          <meshStandardMaterial color="#d5dde8" emissive="#d5dde8" emissiveIntensity={0.3} roughness={0.5} metalness={0.05} />
         </RoundedBox>
       )}
     </group>
@@ -281,7 +283,7 @@ function TableMesh({ view, selected, onSelect }: { view: TableView; selected: bo
   const px = zone.x + table.x
   const pz = zone.z + table.z
   const topColor = session ? color : '#eef1f5'
-  const chairColor = session ? color : '#c3cad4'
+  const chairColor = session ? `color-mix(in oklab, ${color} 55%, white)` : '#d9dee6'
 
   return (
     <group position={[px, 0, pz]} rotation={[0, (table.rotation * Math.PI) / 180, 0]}>

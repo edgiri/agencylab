@@ -155,7 +155,7 @@ export function MenuPicker({
             <div className="text-lg font-semibold tabular">{fmtMoney(total, state.config.currency)}</div>
           </div>
           <button
-            className="btn btn-primary btn-lg"
+            className="btn btn-accent btn-lg"
             disabled={!cart.length}
             onClick={() => {
               onSubmit(cart.map(({ menuItemId, qty, notes }) => ({ menuItemId, qty, notes })))

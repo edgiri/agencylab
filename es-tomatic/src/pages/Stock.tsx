@@ -141,8 +141,8 @@ function Inventory({ state, now }: { state: State; now: number }) {
                   <td className="px-3 py-2"><Badge color={st.color}>{st.label}</Badge></td>
                   <td className="px-3 py-2">
                     <div className="flex justify-end gap-1">
-                      <button className="btn btn-success btn-sm" title="Registrar compra" onClick={() => setMove({ ing, kind: 'compra' })}><ArrowDownToLine size={13} /> Compra</button>
-                      <button className="btn btn-dark btn-sm" title="Ajustar recuento" onClick={() => setMove({ ing, kind: 'ajuste' })}>Recuento</button>
+                      <button className={cx('btn btn-sm', st.rank <= 1 ? 'btn-success' : 'btn-ghost')} title="Registrar compra" onClick={() => setMove({ ing, kind: 'compra' })}><ArrowDownToLine size={13} /> Compra</button>
+                      <button className="btn btn-ghost btn-sm" title="Ajustar recuento" onClick={() => setMove({ ing, kind: 'ajuste' })}>Recuento</button>
                       <button className="btn btn-ghost btn-sm" title="Merma" onClick={() => setMove({ ing, kind: 'merma' })}>Merma</button>
                       <button className="btn btn-ghost btn-sm" title="Editar" onClick={() => setEditing(ing)}><Pencil size={13} /></button>
                     </div>

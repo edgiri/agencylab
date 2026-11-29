@@ -19,7 +19,7 @@ export default function Barra() {
       title="Barra · bebidas y pedidos"
       targets={['barra']}
       actions={
-        <button className="btn btn-primary btn-sm" onClick={() => setNewOrder(true)}>
+        <button className="btn btn-accent btn-sm" onClick={() => setNewOrder(true)}>
           <Phone size={14} /> Pedido teléfono / recogida
         </button>
       }

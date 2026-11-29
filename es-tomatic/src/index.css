@@ -49,7 +49,8 @@
   --color-pr-media: #ca8a04;
   --color-pr-baja: #64748b;
 
-  --shadow-glow: 0 1px 2px rgb(16 24 40 / 0.04), 0 10px 30px -14px rgb(16 24 40 / 0.14);
+  --shadow-glow: 0 1px 1px rgb(16 24 40 / 0.03), 0 1px 0 rgb(16 24 40 / 0.02);
+  --shadow-lift: 0 1px 2px rgb(16 24 40 / 0.04), 0 14px 34px -16px rgb(16 24 40 / 0.16);
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
   --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
@@ -91,22 +92,28 @@ body {
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-medium transition
       active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none select-none;
   }
-  .btn-primary { @apply bg-tomato-500 text-white hover:bg-tomato-400 shadow-[0_6px_20px_-8px_rgb(232_65_47/0.6)]; }
+  .btn-primary { @apply bg-ink-100 text-white hover:bg-ink-200; }
+  .btn-accent { @apply bg-tomato-500 text-white hover:bg-tomato-400; }
   .btn-ghost { @apply bg-white text-ink-200 border border-line hover:bg-surface-2 hover:border-line-strong; }
-  .btn-dark { @apply bg-surface-2 text-ink-100 border border-line hover:bg-surface-3; }
-  .btn-success { @apply bg-basil-500 text-white hover:bg-basil-400; }
+  .btn-dark { @apply bg-white text-ink-100 border border-line hover:bg-surface-2 hover:border-line-strong; }
+  .btn-success { @apply bg-white text-basil-500 border border-basil-500/40 hover:bg-basil-500 hover:text-white; }
   .btn-danger { @apply bg-red-50 text-red-700 hover:bg-red-100 border border-red-200; }
   .btn-sm { @apply px-2.5 py-1.5 text-xs rounded-md; }
   .btn-lg { @apply px-5 py-3 text-base rounded-xl; }
 
-  .card { @apply rounded-xl bg-ink-900 border border-line shadow-glow; }
+  .card { @apply rounded-xl bg-ink-900 border border-line shadow-glow transition-[box-shadow,transform,border-color] duration-200; }
+  .card-hover { @apply hover:shadow-lift hover:-translate-y-px hover:border-line-strong; }
   .input {
     @apply w-full rounded-lg bg-white border border-line px-3 py-2 text-sm text-ink-100 placeholder:text-ink-500
       focus:outline-none focus:ring-2 focus:ring-tomato-500/35 focus:border-tomato-500/60;
   }
-  .label { @apply font-mono text-[10.5px] uppercase tracking-[0.14em] font-medium text-ink-500; }
+  .label { @apply font-mono text-[10px] uppercase tracking-[0.18em] font-medium text-ink-500; }
+  .hairline { @apply border-t border-line; }
   .chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
 }
+
+h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+.font-display { letter-spacing: -0.025em; }

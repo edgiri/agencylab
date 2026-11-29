@@ -39,7 +39,7 @@ export function AppShell({ children, title, actions, targets }: { children: Reac
               to={n.to}
               className={({ isActive }) =>
                 cx(
-                  'relative flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[10px] font-semibold uppercase tracking-wider transition min-w-[64px]',
+                  'relative flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[9.5px] font-mono uppercase tracking-[0.12em] transition min-w-[64px]',
                   isActive ? 'bg-ink-100 text-white' : 'text-ink-400 hover:text-ink-100 hover:bg-surface-2',
                 )
               }
@@ -66,7 +66,7 @@ export function AppShell({ children, title, actions, targets }: { children: Reac
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="shrink-0 flex items-center gap-3 px-4 lg:px-6 h-14 border-b border-line bg-white/85 backdrop-blur">
           <div className="min-w-0 flex-1 flex items-center gap-3">
-            <h1 className="font-display text-lg font-semibold tracking-tight truncate">{title}</h1>
+            <h1 className="font-display text-[17px] font-medium tracking-tight truncate">{title}</h1>
             <span className="hidden sm:inline text-xs text-ink-500 truncate">{state?.config.name}</span>
           </div>
           {actions}

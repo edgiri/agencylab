@@ -95,7 +95,7 @@ export function TableDetail({ state, table, session, now, onClose }: { state: St
 
           {/* Acciones rápidas */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            <button className="btn btn-primary" onClick={() => setAdding(true)}>
+            <button className="btn btn-accent" onClick={() => setAdding(true)}>
               <Plus size={16} /> Comanda
             </button>
             {session.waiterCalledAt && (

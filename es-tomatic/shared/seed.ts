@@ -192,9 +192,9 @@ function const_burger(id: string, name: string, price: number, prepMin: number, 
 // Sala: zonas, mesas y rangos de Es Tomatic
 // ─────────────────────────────────────────────────────────────────────────────
 export const zones: Zone[] = [
-  { id: 'z_terraza', name: 'Terraza', kind: 'terraza', width: 16, depth: 9, x: 0, z: 0, color: '#d7efe4' },
-  { id: 'z_salon', name: 'Salón interior', kind: 'salon', width: 12, depth: 8, x: 0, z: 10.5, color: '#f3e4da' },
-  { id: 'z_barra', name: 'Barra y pedidos', kind: 'barra', width: 5, depth: 8, x: 13, z: 10.5, color: '#dde6f4' },
+  { id: 'z_terraza', name: 'Terraza', kind: 'terraza', width: 16, depth: 9, x: 0, z: 0, color: '#e7f4ee' },
+  { id: 'z_salon', name: 'Salón interior', kind: 'salon', width: 12, depth: 8, x: 0, z: 10.5, color: '#f6ece6' },
+  { id: 'z_barra', name: 'Barra y pedidos', kind: 'barra', width: 5, depth: 8, x: 13, z: 10.5, color: '#e8eef7' },
 ]
 
 export const rangos: Rango[] = [

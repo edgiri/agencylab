@@ -18,7 +18,7 @@ export function AlertsPanel({ targets, onPick, compact, limit }: { targets: Aler
       {shown.map((a) => (
         <li
           key={a.id}
-          className={cx('card px-3 py-2.5 flex items-start gap-3 transition', !!a.acknowledgedAt && 'opacity-50', onPick && 'cursor-pointer hover:border-line-strong')}
+          className={cx('card px-3 py-2.5 flex items-start gap-3 card-hover', !!a.acknowledgedAt && 'opacity-50', onPick && 'cursor-pointer hover:border-line-strong')}
           style={{ borderLeft: `3px solid ${PRIORITY_COLOR[a.priority]}` }}
           onClick={() => onPick?.(a)}
         >

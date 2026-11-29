@@ -41,26 +41,24 @@ export default function Landing() {
 
       {/* Hero */}
       <section className="relative">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(232,65,47,0.10),transparent),radial-gradient(ellipse_40%_40%_at_90%_60%,rgba(2,132,199,0.06),transparent)]" />
-        <div className="relative max-w-7xl mx-auto px-5 pt-16 pb-10 lg:pt-24 grid lg:grid-cols-[1.05fr_1fr] gap-10 items-center">
+        <div className="absolute inset-0 lab-grid [mask-image:radial-gradient(ellipse_70%_60%_at_60%_30%,black,transparent)] opacity-70" />
+        <div className="relative max-w-7xl mx-auto px-5 pt-16 pb-14 lg:pt-28 grid lg:grid-cols-[1.05fr_1fr] gap-10 items-center">
           <div className="animate-rise">
-            <div className="inline-flex items-center gap-2 rounded-full border border-tomato-500/40 bg-tomato-500/10 px-3 py-1 text-xs font-semibold text-tomato-300 mb-6">
-              <Sparkles size={12} /> Sala · Cocina · Pase · Barra · Stock · Cliente, en una sola pantalla viva
-            </div>
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] tracking-tight">
+            <div className="label mb-7 flex items-center gap-3"><span className="h-px w-8 bg-tomato-500" /> Sala · Cocina · Pase · Barra · Stock · Cliente</div>
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-[76px] font-medium leading-[0.96] tracking-[-0.03em]">
               Tu restaurante,
               <br />
               <span className="text-tomato-400">en tiempo real.</span>
             </h1>
-            <p className="mt-6 text-lg text-ink-300 max-w-xl leading-relaxed">
+            <p className="mt-7 text-[17px] text-ink-400 max-w-lg leading-relaxed">
               Ve de un vistazo qué mesas están ocupadas y cuánto llevan, recibe las comandas desde el móvil del cliente, cántalas por partidas en cocina, reúnelas en el pase y descuenta el stock ingrediente a ingrediente. Todo con avisos por prioridad para que nada se enfríe.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/sala" className="btn btn-primary btn-lg"><Box size={18} /> Abrir la sala 3D</Link>
+              <Link to="/sala" className="btn btn-accent btn-lg"><Box size={18} /> Abrir la sala 3D</Link>
               <Link to="/cocina" className="btn btn-ghost btn-lg"><ChefHat size={18} /> Pantalla de cocina</Link>
               <Link to="/mesa" className="btn btn-ghost btn-lg"><Smartphone size={18} /> Pedir como cliente</Link>
             </div>
-            <dl className="mt-10 grid grid-cols-3 gap-4 max-w-md">
+            <dl className="mt-12 grid grid-cols-3 gap-6 max-w-md border-t border-line pt-5">
               <Metric label="Mesas ocupadas" value={state ? `${occupied}/${views.length}` : '—'} />
               <Metric label="Avisos activos" value={state ? alertsFor(state).filter((a) => !a.acknowledgedAt).length : '—'} />
               <Metric label="Ingredientes" value={state ? state.config.ingredients.length : '—'} />
@@ -225,7 +223,7 @@ export default function Landing() {
         <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight">Empieza por la sala.</h2>
         <p className="text-ink-400 mt-4 max-w-xl mx-auto">Abre el plano, carga el servicio de demostración y sigue una comanda desde la mesa hasta el pase. Luego configura tu propio restaurante en Ajustes.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/sala" className="btn btn-primary btn-lg">Abrir la sala <ArrowRight size={16} /></Link>
+          <Link to="/sala" className="btn btn-accent btn-lg">Abrir la sala <ArrowRight size={16} /></Link>
           <Link to="/admin" className="btn btn-ghost btn-lg"><Settings size={16} /> Configurar mi restaurante</Link>
         </div>
       </section>
@@ -283,7 +281,7 @@ function SectionTitle({ kicker, title, sub, align = 'center' }: { kicker: string
   return (
     <div className={cx(align === 'center' && 'text-center max-w-2xl mx-auto')}>
       <div className="label text-tomato-300">{kicker}</div>
-      <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight mt-2 leading-tight">{title}</h2>
+      <h2 className="font-display text-3xl sm:text-[40px] font-medium tracking-[-0.025em] mt-3 leading-[1.08]">{title}</h2>
       {sub && <p className="text-ink-400 mt-3 leading-relaxed">{sub}</p>}
     </div>
   )
@@ -291,10 +289,10 @@ function SectionTitle({ kicker, title, sub, align = 'center' }: { kicker: string
 
 function ScreenCard({ to, icon: Icon, color, title, items }: { to: string; icon: typeof LayoutGrid; color: string; title: string; items: string[] }) {
   return (
-    <Link to={to} className="card p-5 hover:border-line-strong transition group block">
+    <Link to={to} className="card card-hover p-6 group block">
       <div className="flex items-center gap-3">
         <span className="size-10 rounded-xl grid place-items-center" style={{ background: `color-mix(in oklab, ${color} 18%, transparent)`, color }}><Icon size={18} /></span>
-        <div className="font-display text-xl font-semibold">{title}</div>
+        <div className="font-display text-xl font-medium">{title}</div>
         <ArrowRight size={16} className="ml-auto text-ink-500 group-hover:text-ink-100 group-hover:translate-x-0.5 transition" />
       </div>
       <ul className="mt-4 flex flex-col gap-1.5 text-sm text-ink-300">

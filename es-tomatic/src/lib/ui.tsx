@@ -11,7 +11,7 @@ export function Badge({ color, children, className }: { color: string; children:
   return (
     <span
       className={cx('chip', className)}
-      style={{ background: `color-mix(in oklab, ${color} 18%, transparent)`, color, border: `1px solid color-mix(in oklab, ${color} 35%, transparent)` }}
+      style={{ background: `color-mix(in oklab, ${color} 9%, white)`, color, border: `1px solid color-mix(in oklab, ${color} 28%, transparent)` }}
     >
       {children}
     </span>
