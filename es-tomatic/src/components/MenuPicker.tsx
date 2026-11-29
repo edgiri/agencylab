@@ -60,7 +60,7 @@ export function MenuPicker({
               <button
                 key={c.id}
                 onClick={() => setCat(c.id)}
-                className={cx('shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold border transition', cat === c.id ? 'bg-tomato-500 border-tomato-500 text-white' : 'bg-white/5 border-white/10 text-ink-300 hover:bg-white/10')}
+                className={cx('shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold border transition', cat === c.id ? 'bg-ink-100 border-ink-100 text-white' : 'bg-surface-2 border-line text-ink-300 hover:bg-surface-3')}
               >
                 {c.emoji} {c.name}
               </button>
@@ -81,7 +81,7 @@ export function MenuPicker({
                 disabled={!m.available}
                 onClick={() => add(m)}
                 className={cx(
-                  'text-left card px-3 py-2.5 hover:border-white/20 transition relative disabled:opacity-40',
+                  'text-left card px-3 py-2.5 hover:border-line-strong transition relative disabled:opacity-40',
                   inCart > 0 && 'border-tomato-500/60',
                 )}
               >
@@ -106,7 +106,7 @@ export function MenuPicker({
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-ink-900/90 backdrop-blur px-4 py-3">
+      <div className="border-t border-line bg-ink-900/90 backdrop-blur px-4 py-3">
         {cart.length > 0 && (
           <ul className="max-h-44 overflow-y-auto scrollbar-thin flex flex-col gap-1.5 mb-3">
             {cart.map((l) => {
@@ -114,12 +114,12 @@ export function MenuPicker({
               return (
                 <li key={l.key} className="flex flex-col gap-1">
                   <div className="flex items-center gap-2">
-                    <div className="inline-flex items-center rounded-lg bg-ink-800 border border-white/10">
-                      <button className="px-2 py-1 hover:bg-white/10 rounded-l-lg" onClick={() => change(l.key, -1)}>
+                    <div className="inline-flex items-center rounded-lg bg-ink-800 border border-line">
+                      <button className="px-2 py-1 hover:bg-surface-3 rounded-l-lg" onClick={() => change(l.key, -1)}>
                         <Minus size={12} />
                       </button>
                       <span className="w-6 text-center text-sm font-semibold tabular">{l.qty}</span>
-                      <button className="px-2 py-1 hover:bg-white/10 rounded-r-lg" onClick={() => change(l.key, +1)}>
+                      <button className="px-2 py-1 hover:bg-surface-3 rounded-r-lg" onClick={() => change(l.key, +1)}>
                         <Plus size={12} />
                       </button>
                     </div>

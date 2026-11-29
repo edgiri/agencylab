@@ -1,48 +1,55 @@
 @import 'tailwindcss';
 
+/* Estética laboratorio: blanco, líneas finas, datos en monoespaciada, color solo como señal. */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --color-ink-950: #0b0a0a;
-  --color-ink-900: #121111;
-  --color-ink-850: #181616;
-  --color-ink-800: #1f1c1c;
-  --color-ink-700: #2a2626;
-  --color-ink-600: #3b3535;
-  --color-ink-500: #5c5454;
-  --color-ink-400: #8a8080;
-  --color-ink-300: #b3a9a9;
-  --color-ink-200: #d6cfcf;
-  --color-ink-100: #efeaea;
-  --color-ink-50: #faf7f5;
+  /* Escala "ink": 950 = fondo de página … 100 = texto principal */
+  --color-ink-950: #fafbfc;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #f8f9fb;
+  --color-ink-800: #f1f3f6;
+  --color-ink-700: #e6e9ee;
+  --color-ink-600: #d4d9e0;
+  --color-ink-500: #8a929e;
+  --color-ink-400: #5f6874;
+  --color-ink-300: #434b56;
+  --color-ink-200: #2a313a;
+  --color-ink-100: #0f1319;
+  --color-ink-50: #07090c;
 
-  --color-tomato-300: #ff9a8c;
-  --color-tomato-400: #ff6f5e;
-  --color-tomato-500: #f24a38;
-  --color-tomato-600: #d4372a;
-  --color-tomato-700: #a82a21;
+  --color-line: #e4e7ec;
+  --color-line-strong: #c7cdd6;
+  --color-surface-2: #f3f4f7;
+  --color-surface-3: #e9ebf0;
 
-  --color-basil-400: #5ad48a;
-  --color-basil-500: #2fb867;
+  --color-tomato-300: #ff8f80;
+  --color-tomato-400: #f9604f;
+  --color-tomato-500: #e8412f;
+  --color-tomato-600: #c9311f;
+  --color-tomato-700: #a1261a;
+
+  --color-basil-400: #22c55e;
+  --color-basil-500: #16a34a;
   --color-cream-100: #fff4e4;
   --color-cream-200: #ffe8c9;
 
-  --color-st-libre: #3b3535;
-  --color-st-sentados: #38bdf8;
-  --color-st-pedido: #fbbf24;
-  --color-st-comiendo: #34d399;
-  --color-st-postres: #f472b6;
-  --color-st-cuenta: #f87171;
-  --color-st-pagado: #a78bfa;
+  --color-st-libre: #cbd5e1;
+  --color-st-sentados: #0ea5e9;
+  --color-st-pedido: #f59e0b;
+  --color-st-comiendo: #10b981;
+  --color-st-postres: #ec4899;
+  --color-st-cuenta: #ef4444;
+  --color-st-pagado: #8b5cf6;
 
-  --color-pr-critica: #ff4d3d;
-  --color-pr-alta: #fb923c;
-  --color-pr-media: #facc15;
-  --color-pr-baja: #94a3b8;
+  --color-pr-critica: #e11d48;
+  --color-pr-alta: #ea580c;
+  --color-pr-media: #ca8a04;
+  --color-pr-baja: #64748b;
 
-  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 40px -12px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 1px 2px rgb(16 24 40 / 0.04), 0 10px 30px -14px rgb(16 24 40 / 0.14);
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
   --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
@@ -57,7 +64,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html, body, #root { height: 100%; }
@@ -66,40 +73,40 @@ body {
   font-feature-settings: 'cv11', 'ss01', 'tnum';
 }
 
-::selection { background: color-mix(in oklab, var(--color-tomato-500) 60%, transparent); }
+::selection { background: color-mix(in oklab, var(--color-tomato-500) 25%, transparent); }
 
 .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-ink-700); border-radius: 999px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-ink-600); border-radius: 999px; }
 .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
 
 .tabular { font-variant-numeric: tabular-nums; }
 
-.grain::before {
-  content: '';
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  mix-blend-mode: overlay;
-  opacity: .5;
+/* Rejilla fina de laboratorio */
+.lab-grid {
+  background-image:
+    linear-gradient(to right, rgb(15 19 25 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 19 25 / 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 @layer components {
-.btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition
-    active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none select-none;
-}
-.btn-primary { @apply bg-tomato-500 text-white hover:bg-tomato-400 shadow-[0_8px_30px_-10px_rgb(242_74_56/0.7)]; }
-.btn-ghost { @apply bg-white/5 text-ink-100 hover:bg-white/10 border border-white/10; }
-.btn-dark { @apply bg-ink-800 text-ink-100 hover:bg-ink-700 border border-white/5; }
-.btn-success { @apply bg-basil-500 text-ink-950 hover:bg-basil-400; }
-.btn-danger { @apply bg-red-500/15 text-red-300 hover:bg-red-500/25 border border-red-500/30; }
-.btn-sm { @apply px-2.5 py-1.5 text-xs rounded-lg; }
-.btn-lg { @apply px-5 py-3 text-base rounded-2xl; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition
+      active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none select-none;
+  }
+  .btn-primary { @apply bg-tomato-500 text-white hover:bg-tomato-400 shadow-[0_6px_20px_-8px_rgb(232_65_47/0.6)]; }
+  .btn-ghost { @apply bg-white text-ink-200 border border-line hover:bg-surface-2 hover:border-line-strong; }
+  .btn-dark { @apply bg-surface-2 text-ink-100 border border-line hover:bg-surface-3; }
+  .btn-success { @apply bg-basil-500 text-white hover:bg-basil-400; }
+  .btn-danger { @apply bg-red-50 text-red-700 hover:bg-red-100 border border-red-200; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs rounded-md; }
+  .btn-lg { @apply px-5 py-3 text-base rounded-xl; }
 
-.card { @apply rounded-2xl bg-ink-900/80 border border-white/[0.06] shadow-glow; }
-.input {
-  @apply w-full rounded-xl bg-ink-800 border border-white/10 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-500
-    focus:outline-none focus:ring-2 focus:ring-tomato-500/60 focus:border-transparent;
-}
-.label { @apply text-[11px] uppercase tracking-[0.14em] font-semibold text-ink-400; }
-.chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
+  .card { @apply rounded-xl bg-ink-900 border border-line shadow-glow; }
+  .input {
+    @apply w-full rounded-lg bg-white border border-line px-3 py-2 text-sm text-ink-100 placeholder:text-ink-500
+      focus:outline-none focus:ring-2 focus:ring-tomato-500/35 focus:border-tomato-500/60;
+  }
+  .label { @apply font-mono text-[10.5px] uppercase tracking-[0.14em] font-medium text-ink-500; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
 }

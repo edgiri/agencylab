@@ -10,13 +10,13 @@ export const SESSION_LABEL: Record<SessionStatus, string> = {
 }
 
 export const SESSION_COLOR: Record<SessionStatus | 'libre', string> = {
-  libre: '#4b4444',
-  sentados: '#38bdf8',
-  pedido: '#fbbf24',
-  comiendo: '#34d399',
-  postres: '#f472b6',
-  cuenta: '#f87171',
-  pagado: '#a78bfa',
+  libre: '#b6bfcb',
+  sentados: '#0284c7',
+  pedido: '#d97706',
+  comiendo: '#059669',
+  postres: '#db2777',
+  cuenta: '#dc2626',
+  pagado: '#7c3aed',
 }
 
 export const PRIORITY_LABEL: Record<AlertPriority, string> = {
@@ -26,10 +26,10 @@ export const PRIORITY_LABEL: Record<AlertPriority, string> = {
   baja: 'Baja',
 }
 export const PRIORITY_COLOR: Record<AlertPriority, string> = {
-  critica: '#ff4d3d',
-  alta: '#fb923c',
-  media: '#facc15',
-  baja: '#94a3b8',
+  critica: '#e11d48',
+  alta: '#ea580c',
+  media: '#b45309',
+  baja: '#64748b',
 }
 
 export const ITEM_LABEL: Record<ItemStatus, string> = {
@@ -41,10 +41,10 @@ export const ITEM_LABEL: Record<ItemStatus, string> = {
   cancelado: 'Cancelado',
 }
 export const ITEM_COLOR: Record<ItemStatus, string> = {
-  pendiente: '#8a8080',
-  cocinando: '#fbbf24',
-  listo: '#34d399',
-  en_pase: '#38bdf8',
-  servido: '#5c5454',
-  cancelado: '#3b3535',
+  pendiente: '#64748b',
+  cocinando: '#d97706',
+  listo: '#059669',
+  en_pase: '#0284c7',
+  servido: '#94a3b8',
+  cancelado: '#cbd5e1',
 }

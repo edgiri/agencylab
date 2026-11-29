@@ -184,8 +184,8 @@ function LayoutEditor({ state }: { state: State }) {
 
   return (
     <div className="h-full grid lg:grid-cols-[1fr_360px]">
-      <section className="relative min-h-[50vh] overflow-auto scrollbar-thin bg-[radial-gradient(ellipse_at_top,rgba(242,74,56,0.08),transparent_55%)]">
-        <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 px-4 py-2 bg-ink-950/80 backdrop-blur border-b border-white/[0.06]">
+      <section className="relative min-h-[50vh] overflow-auto scrollbar-thin lab-grid bg-ink-950">
+        <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 px-4 py-2 bg-white/85 backdrop-blur border-b border-line">
           <button className="btn btn-dark btn-sm" onClick={() => addTable()}><Plus size={13} /> Mesa</button>
           <button className="btn btn-dark btn-sm" onClick={addZone}><Grid2x2 size={13} /> Zona</button>
           <button className="btn btn-dark btn-sm" onClick={() => setGen(true)}><Wand2 size={13} /> Generar distribución</button>
@@ -196,14 +196,14 @@ function LayoutEditor({ state }: { state: State }) {
         </div>
         <svg ref={svgRef} viewBox={`0 0 ${W + 20} ${H + 20}`} className="w-full touch-none select-none" style={{ minHeight: 420 }} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp} onPointerDown={() => { setSel(null); setSelZone(null) }}>
           <defs>
-            <pattern id="agrid" width={SCALE / 2} height={SCALE / 2} patternUnits="userSpaceOnUse"><path d={`M ${SCALE / 2} 0 L 0 0 0 ${SCALE / 2}`} fill="none" stroke="rgba(255,255,255,0.06)" /></pattern>
+            <pattern id="agrid" width={SCALE / 2} height={SCALE / 2} patternUnits="userSpaceOnUse"><path d={`M ${SCALE / 2} 0 L 0 0 0 ${SCALE / 2}`} fill="none" stroke="rgba(15,19,25,0.06)" /></pattern>
           </defs>
           <g transform="translate(20,20)">
             {zones.map((z) => (
               <g key={z.id} onPointerDown={(e) => { e.stopPropagation(); setSelZone(z.id); setSel(null) }} className="cursor-pointer">
-                <rect x={z.x * SCALE} y={z.z * SCALE} width={z.width * SCALE} height={z.depth * SCALE} rx={10} fill={z.color} opacity={0.35} stroke={selZone === z.id ? '#fff' : 'transparent'} strokeWidth={2} />
+                <rect x={z.x * SCALE} y={z.z * SCALE} width={z.width * SCALE} height={z.depth * SCALE} rx={10} fill={z.color} stroke={selZone === z.id ? '#0f1319' : 'rgba(15,19,25,0.12)'} strokeWidth={selZone === z.id ? 2 : 1} />
                 <rect x={z.x * SCALE} y={z.z * SCALE} width={z.width * SCALE} height={z.depth * SCALE} rx={10} fill="url(#agrid)" pointerEvents="none" />
-                <text x={z.x * SCALE + 10} y={z.z * SCALE + 18} fill="rgba(255,255,255,0.7)" fontSize="11" fontWeight="700" letterSpacing="2">{z.name.toUpperCase()} · {z.width}×{z.depth} m</text>
+                <text x={z.x * SCALE + 10} y={z.z * SCALE + 18} fill="rgba(15,19,25,0.55)" fontSize="11" fontWeight="700" letterSpacing="2">{z.name.toUpperCase()} · {z.width}×{z.depth} m</text>
               </g>
             ))}
             {tables.map((t) => {
@@ -214,13 +214,13 @@ function LayoutEditor({ state }: { state: State }) {
               const w = t.w * SCALE
               const d = t.d * SCALE
               const rango = state.config.rangos.find((r) => r.id === t.rangoId)
-              const fill = rango?.color ?? '#8f8584'
+              const fill = rango?.color ?? '#9aa3b0'
               return (
                 <g key={t.id} transform={`translate(${cx},${cy}) rotate(${t.rotation})`} className="cursor-grab active:cursor-grabbing" onPointerDown={(e) => onDown(e, t)}>
-                  {t.shape === 'round' ? <circle r={Math.max(w, d) / 2} fill={fill} opacity={0.9} stroke={sel === t.id ? '#fff' : 'rgba(0,0,0,0.5)'} strokeWidth={sel === t.id ? 3 : 1} /> : <rect x={-w / 2} y={-d / 2} width={w} height={d} rx={6} fill={fill} opacity={0.9} stroke={sel === t.id ? '#fff' : 'rgba(0,0,0,0.5)'} strokeWidth={sel === t.id ? 3 : 1} />}
-                  <text textAnchor="middle" y={4} fill="#0b0a0a" fontSize="12" fontWeight="800">{t.label ?? t.number}</text>
-                  <text textAnchor="middle" y={-d / 2 - 4} fill="rgba(255,255,255,0.6)" fontSize="9">{t.seats}p</text>
-                  {occupied.has(t.id) && <circle cx={w / 2} cy={-d / 2} r={4} fill="#34d399" />}
+                  {t.shape === 'round' ? <circle r={Math.max(w, d) / 2} fill={fill} stroke={sel === t.id ? '#0f1319' : 'rgba(15,19,25,0.35)'} strokeWidth={sel === t.id ? 3 : 1} /> : <rect x={-w / 2} y={-d / 2} width={w} height={d} rx={6} fill={fill} stroke={sel === t.id ? '#0f1319' : 'rgba(15,19,25,0.35)'} strokeWidth={sel === t.id ? 3 : 1} />}
+                  <text textAnchor="middle" y={4} fill="#ffffff" fontSize="12" fontWeight="800">{t.label ?? t.number}</text>
+                  <text textAnchor="middle" y={-d / 2 - 4} fill="rgba(15,19,25,0.5)" fontSize="9">{t.seats}p</text>
+                  {occupied.has(t.id) && <circle cx={w / 2} cy={-d / 2} r={4} fill="#059669" stroke="#fff" strokeWidth={1.5} />}
                 </g>
               )
             })}
@@ -229,7 +229,7 @@ function LayoutEditor({ state }: { state: State }) {
         <div className="px-4 pb-3 text-xs text-ink-500">Arrastra las mesas para colocarlas (se ajustan a medio metro). Haz clic en una zona para editar su tamaño. El color indica el rango asignado.</div>
       </section>
 
-      <aside className="border-t lg:border-t-0 lg:border-l border-white/[0.06] p-4 overflow-y-auto scrollbar-thin flex flex-col gap-4">
+      <aside className="border-t lg:border-t-0 lg:border-l border-line p-4 overflow-y-auto scrollbar-thin flex flex-col gap-4">
         {selected ? (
           <div className="flex flex-col gap-3 animate-rise">
             <div className="flex items-center justify-between">

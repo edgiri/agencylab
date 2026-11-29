@@ -20,18 +20,18 @@ export default function Landing() {
   return (
     <div className="min-h-full bg-ink-950 text-ink-100 overflow-x-hidden">
       {/* Nav */}
-      <header className="sticky top-0 z-40 backdrop-blur bg-ink-950/70 border-b border-white/[0.06]">
+      <header className="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-line">
         <div className="max-w-7xl mx-auto px-5 h-16 flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2.5">
             <span className="size-9 rounded-xl bg-tomato-500 grid place-items-center shadow-[0_8px_30px_-8px_rgb(242_74_56/0.8)]"><TomatoMark /></span>
             <span className="font-display font-semibold text-lg tracking-tight">{state?.config.name ?? 'Es Tomatic'}<span className="text-ink-500 font-sans text-xs font-medium ml-2 hidden sm:inline">sistema de sala, cocina y stock</span></span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm text-ink-300 ml-6">
-            <a href="#pantallas" className="hover:text-white">Pantallas</a>
-            <a href="#flujo" className="hover:text-white">Cómo funciona</a>
-            <a href="#avisos" className="hover:text-white">Avisos</a>
-            <a href="#stock" className="hover:text-white">Stock</a>
-            <a href="#equipo" className="hover:text-white">Equipo</a>
+            <a href="#pantallas" className="hover:text-ink-100">Pantallas</a>
+            <a href="#flujo" className="hover:text-ink-100">Cómo funciona</a>
+            <a href="#avisos" className="hover:text-ink-100">Avisos</a>
+            <a href="#stock" className="hover:text-ink-100">Stock</a>
+            <a href="#equipo" className="hover:text-ink-100">Equipo</a>
           </nav>
           <div className="flex-1" />
           <Link to="/mesa" className="btn btn-ghost btn-sm hidden sm:inline-flex"><Smartphone size={14} /> Soy cliente</Link>
@@ -41,7 +41,7 @@ export default function Landing() {
 
       {/* Hero */}
       <section className="relative">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(242,74,56,0.28),transparent),radial-gradient(ellipse_40%_40%_at_90%_60%,rgba(56,189,248,0.12),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(232,65,47,0.10),transparent),radial-gradient(ellipse_40%_40%_at_90%_60%,rgba(2,132,199,0.06),transparent)]" />
         <div className="relative max-w-7xl mx-auto px-5 pt-16 pb-10 lg:pt-24 grid lg:grid-cols-[1.05fr_1fr] gap-10 items-center">
           <div className="animate-rise">
             <div className="inline-flex items-center gap-2 rounded-full border border-tomato-500/40 bg-tomato-500/10 px-3 py-1 text-xs font-semibold text-tomato-300 mb-6">
@@ -66,16 +66,16 @@ export default function Landing() {
               <Metric label="Ingredientes" value={state ? state.config.ingredients.length : '—'} />
             </dl>
           </div>
-          <div className="relative h-[420px] lg:h-[540px] rounded-3xl border border-white/10 bg-ink-900/60 overflow-hidden shadow-glow animate-rise [animation-delay:120ms]">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(242,74,56,0.12),transparent_60%)]" />
+          <div className="relative h-[420px] lg:h-[540px] rounded-3xl border border-line bg-white overflow-hidden shadow-glow lab-grid animate-rise [animation-delay:120ms]">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(232,65,47,0.06),transparent_60%)]" />
             {state ? <FloorPlan3D views={views} zones={state.config.zones} onSelect={() => {}} now={now} fit={1.3} /> : <div className="h-full grid place-items-center text-ink-500 text-sm">Conectando con el servicio…</div>}
-            <div className="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-black/60 backdrop-blur px-3 py-1.5 text-xs font-semibold">
+            <div className="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-white/85 backdrop-blur px-3 py-1.5 text-xs font-semibold">
               <span className="size-2 rounded-full bg-basil-400 animate-pulse" /> Sala en vivo
             </div>
             {alerts.length > 0 && (
               <div className="absolute bottom-3 left-3 right-3 flex flex-col gap-1.5">
                 {alerts.map((a) => (
-                  <div key={a.id} className="rounded-xl bg-black/70 backdrop-blur px-3 py-2 text-xs flex items-center gap-2 border border-white/10" style={{ borderLeft: `3px solid ${PRIORITY_COLOR[a.priority]}` }}>
+                  <div key={a.id} className="rounded-xl bg-white/90 backdrop-blur px-3 py-2 text-xs flex items-center gap-2 border border-line" style={{ borderLeft: `3px solid ${PRIORITY_COLOR[a.priority]}` }}>
                     <span className="size-1.5 rounded-full" style={{ background: PRIORITY_COLOR[a.priority] }} />
                     <span className="font-semibold truncate">{a.title}</span>
                     <span className="text-ink-400 truncate hidden sm:inline">· {a.message}</span>
@@ -107,7 +107,7 @@ export default function Landing() {
       </section>
 
       {/* Flujo */}
-      <section id="flujo" className="border-y border-white/[0.06] bg-ink-900/40">
+      <section id="flujo" className="border-y border-line bg-ink-850">
         <div className="max-w-7xl mx-auto px-5 py-20">
           <SectionTitle kicker="Cómo funciona" title="El recorrido de una comanda, paso a paso" sub="El mismo flujo que ya sigue el equipo, con el sistema empujando en cada paso." />
           <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -132,7 +132,7 @@ export default function Landing() {
           <SectionTitle kicker="Avisos por prioridad" title="El sistema vigila los tiempos para que el equipo no tenga que hacerlo" sub="Cada aviso se escala solo: media, alta, crítica. Aparece en la pantalla de quien puede resolverlo y se marca como visto con un toque." align="left" />
           <div className="mt-6 grid grid-cols-2 gap-2 text-sm">
             {(['critica', 'alta', 'media', 'baja'] as const).map((p) => (
-              <div key={p} className="flex items-center gap-2 rounded-xl bg-ink-900 border border-white/[0.06] px-3 py-2">
+              <div key={p} className="flex items-center gap-2 rounded-xl bg-ink-900 border border-line px-3 py-2">
                 <span className="size-2.5 rounded-full" style={{ background: PRIORITY_COLOR[p] }} />
                 <span className="font-semibold capitalize">{p === 'critica' ? 'Crítica' : p}</span>
                 <span className="text-ink-500 text-xs ml-auto">{p === 'critica' ? 'actuar ya' : p === 'alta' ? 'siguiente paso' : p === 'media' ? 'anticiparse' : 'información'}</span>
@@ -155,7 +155,7 @@ export default function Landing() {
       </section>
 
       {/* Stock */}
-      <section id="stock" className="border-y border-white/[0.06] bg-ink-900/40">
+      <section id="stock" className="border-y border-line bg-ink-850">
         <div className="max-w-7xl mx-auto px-5 py-20 grid lg:grid-cols-2 gap-12 items-center">
           <RecipeDemo />
           <div>
@@ -191,7 +191,7 @@ export default function Landing() {
             const I = Icon as typeof Settings
             return (
               <div key={t as string} className="card p-5">
-                <div className="size-10 rounded-xl bg-white/5 grid place-items-center mb-3"><I size={18} /></div>
+                <div className="size-10 rounded-xl bg-surface-2 grid place-items-center mb-3"><I size={18} /></div>
                 <div className="font-semibold">{t as string}</div>
                 <p className="text-sm text-ink-400 mt-1">{d as string}</p>
               </div>
@@ -201,7 +201,7 @@ export default function Landing() {
       </section>
 
       {/* Equipo */}
-      <section id="equipo" className="border-t border-white/[0.06] bg-ink-900/40">
+      <section id="equipo" className="border-t border-line bg-ink-850">
         <div className="max-w-7xl mx-auto px-5 py-20">
           <SectionTitle kicker="Equipo" title="Cada puesto, con su pantalla y sus responsabilidades" sub="La estructura operativa de Es Tomatic, tal y como trabaja el equipo en servicio." />
           <div className="mt-10 grid lg:grid-cols-2 gap-6">
@@ -229,7 +229,7 @@ export default function Landing() {
           <Link to="/admin" className="btn btn-ghost btn-lg"><Settings size={16} /> Configurar mi restaurante</Link>
         </div>
       </section>
-      <footer className="border-t border-white/[0.06] py-8 text-center text-xs text-ink-500">
+      <footer className="border-t border-line py-8 text-center text-xs text-ink-500">
         {state?.config.name ?? 'Es Tomatic'} · sistema de gestión de sala, cocina y stock · {new Date().getFullYear()}
       </footer>
     </div>
@@ -252,19 +252,19 @@ function Gallery() {
       <div>
         <div className="flex gap-1.5 flex-wrap mb-3">
           {SHOTS.map((s) => (
-            <button key={s.key} onClick={() => setCur(s)} className={cx('rounded-full px-3 py-1.5 text-xs font-semibold border transition', cur.key === s.key ? 'bg-white text-ink-950 border-white' : 'bg-white/5 border-white/10 text-ink-300 hover:bg-white/10')}>
+            <button key={s.key} onClick={() => setCur(s)} className={cx('rounded-full px-3 py-1.5 text-xs font-semibold border transition', cur.key === s.key ? 'bg-ink-100 text-white border-ink-100' : 'bg-surface-2 border-line text-ink-300 hover:bg-surface-3')}>
               {s.label}
             </button>
           ))}
         </div>
         <figure className="card overflow-hidden">
           <img key={cur.key} src={`${import.meta.env.BASE_URL}capturas/${cur.key}.jpg`} alt={`Pantalla de ${cur.label}`} className="w-full block animate-rise" loading="lazy" />
-          <figcaption className="px-4 py-3 text-sm text-ink-400 border-t border-white/[0.06]">{cur.text}</figcaption>
+          <figcaption className="px-4 py-3 text-sm text-ink-400 border-t border-line">{cur.text}</figcaption>
         </figure>
       </div>
       <figure className="card overflow-hidden mx-auto w-full max-w-[300px]">
         <img src={`${import.meta.env.BASE_URL}capturas/cliente.jpg`} alt="App del cliente" className="w-full block" loading="lazy" />
-        <figcaption className="px-4 py-3 text-sm text-ink-400 border-t border-white/[0.06]">El cliente sigue sus platos desde el móvil y llama al camarero sin instalar nada.</figcaption>
+        <figcaption className="px-4 py-3 text-sm text-ink-400 border-t border-line">El cliente sigue sus platos desde el móvil y llama al camarero sin instalar nada.</figcaption>
       </figure>
     </div>
   )
@@ -291,11 +291,11 @@ function SectionTitle({ kicker, title, sub, align = 'center' }: { kicker: string
 
 function ScreenCard({ to, icon: Icon, color, title, items }: { to: string; icon: typeof LayoutGrid; color: string; title: string; items: string[] }) {
   return (
-    <Link to={to} className="card p-5 hover:border-white/20 transition group block">
+    <Link to={to} className="card p-5 hover:border-line-strong transition group block">
       <div className="flex items-center gap-3">
         <span className="size-10 rounded-xl grid place-items-center" style={{ background: `color-mix(in oklab, ${color} 18%, transparent)`, color }}><Icon size={18} /></span>
         <div className="font-display text-xl font-semibold">{title}</div>
-        <ArrowRight size={16} className="ml-auto text-ink-500 group-hover:text-white group-hover:translate-x-0.5 transition" />
+        <ArrowRight size={16} className="ml-auto text-ink-500 group-hover:text-ink-100 group-hover:translate-x-0.5 transition" />
       </div>
       <ul className="mt-4 flex flex-col gap-1.5 text-sm text-ink-300">
         {items.map((i) => <li key={i} className="flex gap-2"><span className="mt-2 size-1 rounded-full shrink-0" style={{ background: color }} />{i}</li>)}
@@ -338,7 +338,7 @@ function RecipeDemo() {
   ]
   return (
     <div className="card p-5 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(242,74,56,0.12),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(232,65,47,0.06),transparent_60%)]" />
       <div className="relative">
         <div className="flex items-center justify-between">
           <div>
@@ -356,7 +356,7 @@ function RecipeDemo() {
             const pct = (left / stock) * 100
             return (
               <li key={name} className="text-sm">
-                <div className="flex justify-between"><span>{name}</span><span className="tabular text-ink-300">{qty} {unit} × {n} = <span className="text-white font-semibold">−{qty * n} {unit}</span></span></div>
+                <div className="flex justify-between"><span>{name}</span><span className="tabular text-ink-300">{qty} {unit} × {n} = <span className="text-ink-100 font-semibold">−{qty * n} {unit}</span></span></div>
                 <div className="h-1.5 rounded-full bg-ink-800 mt-1 overflow-hidden"><div className="h-full bg-basil-400 transition-all duration-700" style={{ width: `${pct}%` }} /></div>
               </li>
             )

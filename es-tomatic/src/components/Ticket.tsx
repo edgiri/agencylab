@@ -31,7 +31,7 @@ export function TicketHeader({ state, order, now, items, right }: { state: State
   const target = Math.max(1, ...items.map((i) => i.prepMin))
   const color = ageColor(waited, target, state.config.thresholds.retrasoFactor)
   return (
-    <header className="flex items-center gap-2 px-3 py-2 border-b border-white/10">
+    <header className="flex items-center gap-2 px-3 py-2 border-b border-line">
       <div className="flex-1 min-w-0">
         <div className="font-semibold leading-tight truncate">{orderLabel(state, order)}</div>
         <div className="text-[11px] text-ink-400 truncate">

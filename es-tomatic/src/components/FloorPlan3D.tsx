@@ -87,7 +87,7 @@ export function FloorPlan3D({ views, zones, selectedId, onSelect, now, fit = 1 }
               <TableMesh key={v.table.id} view={v} selected={v.table.id === selectedId} onSelect={onSelect} />
             ))}
           </group>
-          <ContactShadows position={[b.cx, 0.001, b.cz]} opacity={0.45} scale={b.size * 2} blur={2.2} far={6} />
+          <ContactShadows position={[b.cx, 0.001, b.cz]} opacity={0.22} scale={b.size * 2} blur={2.4} far={6} />
           <OrbitControls
             target={[b.cx, 0, b.cz]}
             minPolarAngle={0.25}
@@ -105,7 +105,7 @@ export function FloorPlan3D({ views, zones, selectedId, onSelect, now, fit = 1 }
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {zones.map((z) => (
           <div key={z.id} ref={bind(`zone:${z.id}`)} className="absolute left-0 top-0 will-change-transform opacity-0">
-            <div className="label text-white/60 whitespace-nowrap">{z.name}</div>
+            <div className="label text-ink-400 whitespace-nowrap">{z.name}</div>
           </div>
         ))}
         {views.map((v) => (
@@ -151,13 +151,13 @@ function TableLabel({ view, now }: { view: TableView; now: number }) {
   return (
     <div
       className="rounded-lg px-2 py-1 text-center backdrop-blur-sm shadow-lg whitespace-nowrap origin-bottom"
-      style={{ background: 'rgba(12,10,10,0.78)', border: `1px solid ${session ? color : 'rgba(255,255,255,0.12)'}`, minWidth: 56 }}
+      style={{ background: 'rgba(255,255,255,0.9)', border: `1px solid ${session ? color : 'rgba(15,19,25,0.15)'}`, minWidth: 56 }}
     >
       <div className="text-[13px] font-bold leading-none" style={{ color: session ? color : '#b3a9a9' }}>
         {table.label ?? `M${table.number}`}
       </div>
       {session ? (
-        <div className="text-[11px] font-mono tabular leading-tight text-white mt-0.5">
+        <div className="text-[11px] font-mono tabular leading-tight text-ink-100 mt-0.5">
           {fmtDuration(elapsed)} · {session.guests}p
         </div>
       ) : (
@@ -176,11 +176,11 @@ function TableLabel({ view, now }: { view: TableView; now: number }) {
 function SceneLights() {
   return (
     <>
-      <hemisphereLight intensity={0.55} color="#fff4e4" groundColor="#2a1f1f" />
-      <directionalLight position={[12, 18, 8]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004}>
+      <hemisphereLight intensity={0.9} color="#ffffff" groundColor="#dfe3ea" />
+      <directionalLight position={[12, 18, 8]} intensity={1.35} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004}>
         <orthographicCamera attach="shadow-camera" args={[-25, 25, 25, -25, 1, 60]} />
       </directionalLight>
-      <directionalLight position={[-10, 8, -6]} intensity={0.35} color="#ff9a8c" />
+      <directionalLight position={[-10, 8, -6]} intensity={0.3} color="#ffffff" />
     </>
   )
 }
@@ -191,15 +191,15 @@ function ZoneFloor({ zone }: { zone: Zone }) {
   return (
     <group>
       <RoundedBox args={[zone.width, 0.18, zone.depth]} radius={0.12} smoothness={4} position={[cx, -0.09, cz]} receiveShadow>
-        <meshStandardMaterial color={zone.color} roughness={0.92} metalness={0.02} />
+        <meshStandardMaterial color={zone.color} roughness={0.95} metalness={0} />
       </RoundedBox>
       {/* Rejilla sutil */}
       <gridHelper args={[Math.max(zone.width, zone.depth), Math.max(zone.width, zone.depth), '#ffffff', '#ffffff']} position={[cx, 0.002, cz]}>
-        <lineBasicMaterial attach="material" color="#ffffff" transparent opacity={0.05} />
+        <lineBasicMaterial attach="material" color="#0f1319" transparent opacity={0.07} />
       </gridHelper>
       {zone.kind === 'barra' && (
         <RoundedBox args={[zone.width * 0.7, 1.05, 0.7]} radius={0.08} position={[cx, 0.52, zone.z + 1]} castShadow receiveShadow>
-          <meshStandardMaterial color="#5a3b2b" roughness={0.6} metalness={0.1} />
+          <meshStandardMaterial color="#c9d2df" roughness={0.5} metalness={0.05} />
         </RoundedBox>
       )}
     </group>
@@ -240,11 +240,11 @@ function Chairs({ table, color }: { table: Table; color: string }) {
         <group key={i} position={[c.x, 0, c.z]} rotation={[0, c.rot, 0]}>
           <mesh position={[0, 0.22, 0]} castShadow>
             <boxGeometry args={[0.36, 0.06, 0.36]} />
-            <meshStandardMaterial color={color} roughness={0.8} />
+            <meshStandardMaterial color={color} roughness={0.85} />
           </mesh>
           <mesh position={[0, 0.42, -0.16]} castShadow>
             <boxGeometry args={[0.36, 0.34, 0.05]} />
-            <meshStandardMaterial color={color} roughness={0.8} />
+            <meshStandardMaterial color={color} roughness={0.85} />
           </mesh>
         </group>
       ))}
@@ -272,7 +272,7 @@ function TableMesh({ view, selected, onSelect }: { view: TableView; selected: bo
     }
     if (topRef.current) {
       const m = topRef.current.material as THREE.MeshStandardMaterial
-      const base = selected ? 0.55 : hover ? 0.35 : session ? 0.16 : 0.02
+      const base = selected ? 0.35 : hover ? 0.22 : session ? 0.08 : 0
       const pulse = topAlert ? (Math.sin(t * pulseSpeed) + 1) * 0.18 : 0
       m.emissiveIntensity = base + pulse
     }
@@ -280,15 +280,15 @@ function TableMesh({ view, selected, onSelect }: { view: TableView; selected: bo
 
   const px = zone.x + table.x
   const pz = zone.z + table.z
-  const topColor = session ? color : '#8f8584'
-  const chairColor = session ? `color-mix(in oklab, ${color} 45%, #2a2626)` : '#4a4242'
+  const topColor = session ? color : '#eef1f5'
+  const chairColor = session ? color : '#c3cad4'
 
   return (
     <group position={[px, 0, pz]} rotation={[0, (table.rotation * Math.PI) / 180, 0]}>
       {/* Pata */}
       <mesh position={[0, topH / 2, 0]} castShadow>
         <cylinderGeometry args={[0.07, 0.12, topH, 12]} />
-        <meshStandardMaterial color="#2b2626" metalness={0.5} roughness={0.5} />
+        <meshStandardMaterial color="#8a929e" metalness={0.4} roughness={0.5} />
       </mesh>
       {/* Tablero */}
       <mesh
@@ -317,7 +317,7 @@ function TableMesh({ view, selected, onSelect }: { view: TableView; selected: bo
       {(selected || hover) && (
         <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[Math.max(table.w, table.d) / 2 + 0.55, Math.max(table.w, table.d) / 2 + 0.62, 48]} />
-          <meshBasicMaterial color={selected ? '#ffffff' : color} transparent opacity={selected ? 0.9 : 0.5} />
+          <meshBasicMaterial color={selected ? '#0f1319' : color} transparent opacity={selected ? 0.8 : 0.5} />
         </mesh>
       )}
       <Chairs table={table} color={chairColor as string} />

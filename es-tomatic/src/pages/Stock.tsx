@@ -97,7 +97,7 @@ function Inventory({ state, now }: { state: State; now: number }) {
 
       <div className="card overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="text-left label bg-ink-900/70">
+          <thead className="text-left label bg-ink-850">
             <tr>
               <th className="px-3 py-2 font-semibold">Ingrediente</th>
               <th className="px-3 py-2 font-semibold hidden md:table-cell">Partida</th>
@@ -113,7 +113,7 @@ function Inventory({ state, now }: { state: State; now: number }) {
               const minPct = Math.min(100, (ing.minStock / Math.max(1, ing.parStock)) * 100)
               const station = state.config.stations.find((s) => s.id === ing.stationId)
               return (
-                <tr key={ing.id} className="border-t border-white/[0.05] hover:bg-white/[0.02]">
+                <tr key={ing.id} className="border-t border-line hover:bg-surface-2">
                   <td className="px-3 py-2">
                     <div className="font-medium">{ing.name}</div>
                     <div className="text-[11px] text-ink-500">{ing.supplier}</div>
@@ -128,7 +128,7 @@ function Inventory({ state, now }: { state: State; now: number }) {
                     </div>
                     <div className="relative h-1.5 rounded-full bg-ink-800 mt-1 overflow-hidden">
                       <div className="absolute inset-y-0 left-0" style={{ width: `${pct}%`, background: st.color }} />
-                      <div className="absolute inset-y-0 w-px bg-white/50" style={{ left: `${minPct}%` }} title="mínimo" />
+                      <div className="absolute inset-y-0 w-px bg-surface-20" style={{ left: `${minPct}%` }} title="mínimo" />
                     </div>
                   </td>
                   <td className="px-3 py-2 hidden lg:table-cell text-ink-300 tabular">
@@ -260,7 +260,7 @@ function Recipes({ state }: { state: State }) {
 
   return (
     <div className="h-full grid lg:grid-cols-[340px_1fr]">
-      <aside className="border-b lg:border-b-0 lg:border-r border-white/[0.06] overflow-y-auto scrollbar-thin p-3 flex flex-col gap-3 max-h-[40vh] lg:max-h-none">
+      <aside className="border-b lg:border-b-0 lg:border-r border-line overflow-y-auto scrollbar-thin p-3 flex flex-col gap-3 max-h-[40vh] lg:max-h-none">
         <button className="btn btn-primary" onClick={newItem}><Plus size={15} /> Nuevo plato</button>
         {cats.map((c) => (
           <div key={c.id}>
@@ -270,7 +270,7 @@ function Recipes({ state }: { state: State }) {
                 const portions = portionsAvailable(state, m)
                 return (
                   <li key={m.id}>
-                    <button onClick={() => { setDraft(null); setSelId(m.id) }} className={cx('w-full text-left rounded-lg px-2.5 py-1.5 text-sm flex items-center gap-2 transition', selId === m.id ? 'bg-white/10' : 'hover:bg-white/5', !m.available && 'opacity-60')}>
+                    <button onClick={() => { setDraft(null); setSelId(m.id) }} className={cx('w-full text-left rounded-lg px-2.5 py-1.5 text-sm flex items-center gap-2 transition', selId === m.id ? 'bg-surface-3' : 'hover:bg-surface-2', !m.available && 'opacity-60')}>
                       <span className="flex-1 truncate">{m.name}</span>
                       {!m.available && <Badge color="#ff4d3d">{m.autoUnavailable ? 'agotado' : 'oculto'}</Badge>}
                       {m.available && Number.isFinite(portions) && portions <= 10 && <Badge color="#fb923c">{portions} ud</Badge>}
@@ -307,14 +307,14 @@ function Recipes({ state }: { state: State }) {
             </div>
             <div className="card overflow-hidden">
               <table className="w-full text-sm">
-                <thead className="label bg-ink-900/70 text-left"><tr><th className="px-3 py-2">Ingrediente</th><th className="px-3 py-2">Gramaje</th><th className="px-3 py-2">Stock</th><th className="px-3 py-2 text-right">Raciones</th></tr></thead>
+                <thead className="label bg-ink-850 text-left"><tr><th className="px-3 py-2">Ingrediente</th><th className="px-3 py-2">Gramaje</th><th className="px-3 py-2">Stock</th><th className="px-3 py-2 text-right">Raciones</th></tr></thead>
                 <tbody>
                   {selected.recipe.map((r) => {
                     const ing = state.config.ingredients.find((i) => i.id === r.ingredientId)
                     if (!ing) return null
                     const portions = r.qty > 0 ? Math.floor(ing.stock / r.qty) : Infinity
                     return (
-                      <tr key={r.ingredientId} className="border-t border-white/[0.05]">
+                      <tr key={r.ingredientId} className="border-t border-line">
                         <td className="px-3 py-2">{ing.name}</td>
                         <td className="px-3 py-2 tabular font-semibold">{fmtQty(r.qty, ing.unit)}</td>
                         <td className="px-3 py-2 tabular text-ink-300">{fmtQty(ing.stock, ing.unit)}</td>
@@ -420,7 +420,7 @@ function Purchase({ state }: { state: State }) {
   const reasonColor = { agotado: '#ff4d3d', bajo_minimo: '#fb923c', reposicion: '#94a3b8' } as const
   const reasonLabel = { agotado: 'Agotado', bajo_minimo: 'Bajo mínimo', reposicion: 'Reposición' } as const
   const Line = ({ l }: { l: (typeof list)[number] }) => (
-    <li className="border-t border-white/[0.05] px-3 py-2 flex items-center gap-3 text-sm">
+    <li className="border-t border-line px-3 py-2 flex items-center gap-3 text-sm">
       <Badge color={reasonColor[l.reason]}>{l.reason === 'agotado' && <AlertTriangle size={11} />} {reasonLabel[l.reason]}</Badge>
       <span className="flex-1 min-w-0 truncate">{l.ingredient.name}<span className="text-ink-500 text-xs hidden md:inline"> · {l.ingredient.supplier}</span></span>
       <span className="text-ink-400 text-xs tabular hidden sm:inline">tiene {fmtQty(l.ingredient.stock, l.ingredient.unit)}</span>
@@ -454,7 +454,7 @@ function Purchase({ state }: { state: State }) {
       {routine.length > 0 && <div className="label mt-2">Reposición habitual por proveedor</div>}
       {bySupplier.map(([supplier, lines]) => (
         <div key={supplier} className="card overflow-hidden">
-          <div className="px-3 py-2 bg-ink-900/70 flex items-center justify-between">
+          <div className="px-3 py-2 bg-ink-850 flex items-center justify-between">
             <div className="font-semibold">{supplier}</div>
             <div className="text-xs text-ink-400 tabular">{fmtMoney(lines.reduce((a, l) => a + l.qty * (l.ingredient.costPerUnit ?? 0), 0), state.config.currency)}</div>
           </div>
@@ -466,7 +466,7 @@ function Purchase({ state }: { state: State }) {
         <p className="text-sm text-ink-400 mb-3">Cantidades habituales declaradas por cocina. Compara con el consumo real para ajustar niveles.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1 text-sm">
           {state.config.ingredients.filter((i) => i.weeklyPurchase > 0).map((i) => (
-            <div key={i.id} className="flex justify-between border-b border-white/[0.04] py-1"><span className="text-ink-300 truncate">{i.name}</span><span className="tabular">{fmtQty(i.weeklyPurchase, i.unit)}</span></div>
+            <div key={i.id} className="flex justify-between border-b border-line py-1"><span className="text-ink-300 truncate">{i.name}</span><span className="tabular">{fmtQty(i.weeklyPurchase, i.unit)}</span></div>
           ))}
         </div>
       </div>
@@ -484,14 +484,14 @@ function Movements({ state }: { state: State }) {
       <p className="text-sm text-ink-400 mb-4">Cada comanda enviada descuenta sus ingredientes; las compras, recuentos, mermas y cancelaciones quedan registrados.</p>
       <div className="card overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="label bg-ink-900/70 text-left"><tr><th className="px-3 py-2">Hora</th><th className="px-3 py-2">Ingrediente</th><th className="px-3 py-2">Motivo</th><th className="px-3 py-2 text-right">Cantidad</th><th className="px-3 py-2 hidden md:table-cell">Referencia</th></tr></thead>
+          <thead className="label bg-ink-850 text-left"><tr><th className="px-3 py-2">Hora</th><th className="px-3 py-2">Ingrediente</th><th className="px-3 py-2">Motivo</th><th className="px-3 py-2 text-right">Cantidad</th><th className="px-3 py-2 hidden md:table-cell">Referencia</th></tr></thead>
           <tbody>
             {rows.map((m) => {
               const ing = state.config.ingredients.find((i) => i.id === m.ingredientId)
               const order = m.refId ? state.orders[m.refId] : undefined
               const table = order && state.config.tables.find((t) => t.id === order.tableId)
               return (
-                <tr key={m.id} className="border-t border-white/[0.05]">
+                <tr key={m.id} className="border-t border-line">
                   <td className="px-3 py-1.5 tabular text-ink-400">{new Date(m.at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}</td>
                   <td className="px-3 py-1.5">{ing?.name ?? m.ingredientId}</td>
                   <td className="px-3 py-1.5"><Badge color={reasonColor[m.reason] ?? '#94a3b8'}>{m.reason}</Badge></td>

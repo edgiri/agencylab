@@ -41,9 +41,9 @@ export function Drawer({ open, onClose, title, children, width = 'max-w-xl' }: {
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" onClick={onClose} />
-      <aside className={cx('relative h-full w-full bg-ink-900 border-l border-white/10 shadow-2xl flex flex-col animate-rise', width)}>
-        <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10">
+      <div className="absolute inset-0 bg-white/85 backdrop-blur-[2px]" onClick={onClose} />
+      <aside className={cx('relative h-full w-full bg-ink-900 border-l border-line shadow-2xl flex flex-col animate-rise', width)}>
+        <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-line">
           <div className="min-w-0">{title}</div>
           <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Cerrar">
             <X size={16} />
@@ -65,9 +65,9 @@ export function Modal({ open, onClose, title, children, width = 'max-w-lg' }: { 
   if (!open) return null
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-white/90 backdrop-blur-sm" onClick={onClose} />
       <div className={cx('relative w-full card bg-ink-900 animate-rise', width)}>
-        <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10">
+        <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-line">
           <div className="font-semibold">{title}</div>
           <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Cerrar">
             <X size={16} />
@@ -113,12 +113,12 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 
 export function Segmented<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode }[] }) {
   return (
-    <div className="inline-flex rounded-xl bg-ink-800 p-1 border border-white/5">
+    <div className="inline-flex rounded-xl bg-ink-800 p-1 border border-line">
       {options.map((o) => (
         <button
           key={o.value}
           onClick={() => onChange(o.value)}
-          className={cx('px-3 py-1.5 text-xs font-semibold rounded-lg transition', value === o.value ? 'bg-ink-600 text-white shadow' : 'text-ink-400 hover:text-ink-200')}
+          className={cx('px-3 py-1.5 text-xs font-semibold rounded-lg transition', value === o.value ? 'bg-white text-ink-100 shadow-sm border border-line' : 'text-ink-400 hover:text-ink-200')}
         >
           {o.label}
         </button>

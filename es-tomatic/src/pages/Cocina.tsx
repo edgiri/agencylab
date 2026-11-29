@@ -72,7 +72,7 @@ function Board({ state, now, stations, active }: { state: State; now: number; st
   return (
     <div className="h-full flex flex-col">
       {/* Franja del jefe de cocina */}
-      <div className="shrink-0 border-b border-white/[0.06] bg-ink-900/40 px-4 py-2 flex items-center gap-4 overflow-x-auto scrollbar-thin">
+      <div className="shrink-0 border-b border-line bg-ink-850 px-4 py-2 flex items-center gap-4 overflow-x-auto scrollbar-thin">
         <div className="flex items-center gap-2 text-sm text-ink-300 shrink-0">
           <ChefHat size={16} /> <span className="font-semibold text-ink-100">{working.length}</span> comandas en marcha
         </div>
@@ -142,7 +142,7 @@ function Ticket({ state, order, items, now, stations, active, dimmed }: { state:
                   <li key={it.id}>
                     <button
                       onClick={() => dispatch({ type: 'item/estado', orderId: order.id, itemId: it.id, status: next(it) })}
-                      className={cx('w-full text-left flex items-center gap-2 rounded-lg px-2 py-1.5 border transition hover:border-white/20', it.status === 'cocinando' ? 'bg-amber-500/10 border-amber-500/30' : it.status === 'listo' || it.status === 'en_pase' ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-ink-800 border-white/5')}
+                      className={cx('w-full text-left flex items-center gap-2 rounded-lg px-2 py-1.5 border transition hover:border-line-strong', it.status === 'cocinando' ? 'bg-amber-500/10 border-amber-500/30' : it.status === 'listo' || it.status === 'en_pase' ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-ink-800 border-line')}
                     >
                       <span className="text-lg font-bold tabular w-8 text-center" style={{ color: ITEM_COLOR[it.status] }}>{it.qty}</span>
                       <span className="flex-1 min-w-0">
@@ -161,7 +161,7 @@ function Ticket({ state, order, items, now, stations, active, dimmed }: { state:
         })}
       </ul>
       {stationForButtons && !dimmed && (
-        <footer className="grid grid-cols-2 gap-1.5 p-2 border-t border-white/10">
+        <footer className="grid grid-cols-2 gap-1.5 p-2 border-t border-line">
           <button className="btn btn-dark btn-sm" disabled={!pending.length} onClick={() => dispatch({ type: 'partida/empezar_todo', orderId: order.id, stationId: stationForButtons })}>
             <Play size={13} /> Empezar todo
           </button>
@@ -171,7 +171,7 @@ function Ticket({ state, order, items, now, stations, active, dimmed }: { state:
         </footer>
       )}
       {!stationForButtons && !dimmed && (
-        <footer className="p-2 border-t border-white/10 text-[11px] text-ink-500 flex items-center gap-2">
+        <footer className="p-2 border-t border-line text-[11px] text-ink-500 flex items-center gap-2">
           <span>Toca un plato para avanzarlo: pendiente → en marcha → listo</span>
         </footer>
       )}

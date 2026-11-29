@@ -26,7 +26,7 @@ export function TableDetail({ state, table, session, now, onClose }: { state: St
         <Field label="Comensales">
           <div className="flex items-center gap-2">
             {[1, 2, 3, 4, 5, 6, 8].map((n) => (
-              <button key={n} onClick={() => setGuests(n)} className={cx('size-10 rounded-xl font-semibold border transition', guests === n ? 'bg-tomato-500 border-tomato-500 text-white' : 'bg-ink-800 border-white/10 hover:bg-ink-700')}>
+              <button key={n} onClick={() => setGuests(n)} className={cx('size-10 rounded-xl font-semibold border transition', guests === n ? 'bg-ink-100 border-ink-100 text-white' : 'bg-ink-800 border-line hover:bg-ink-700')}>
                 {n}
               </button>
             ))}
@@ -138,7 +138,7 @@ export function TableDetail({ state, table, session, now, onClose }: { state: St
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-semibold">Comandas</h3>
               <div className="text-sm tabular text-ink-300">
-                Total <span className="font-semibold text-white">{fmtMoney(total, state.config.currency)}</span>
+                Total <span className="font-semibold text-ink-100">{fmtMoney(total, state.config.currency)}</span>
               </div>
             </div>
             {!orders.length && <div className="text-sm text-ink-500 card p-4 text-center">Todavía no hay comandas. Pulsa «Comanda» o pide al cliente que use el código {session.code}.</div>}

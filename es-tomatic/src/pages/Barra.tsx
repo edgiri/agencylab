@@ -53,14 +53,14 @@ function Drinks({ state, now }: { state: State; now: number }) {
     return r?.staff.bebida
   }
   return (
-    <section className="min-h-0 overflow-auto scrollbar-thin p-4 border-b lg:border-b-0 lg:border-r border-white/[0.06]">
+    <section className="min-h-0 overflow-auto scrollbar-thin p-4 border-b lg:border-b-0 lg:border-r border-line">
       <h2 className="label mb-2 flex items-center gap-2"><Wine size={13} /> Bebidas por sacar ({tickets.reduce((a, t) => a + t.items.reduce((x, i) => x + i.qty, 0), 0)})</h2>
       {!tickets.length && <Empty icon={<Wine size={30} />} title="Sin bebidas pendientes" />}
       <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
         {tickets.map((t) => (
           <article key={t.order.id} className="card overflow-hidden">
             <TicketHeader state={state} order={t.order} now={now} items={t.items} />
-            {waiter(t.order) && <div className="px-3 py-1 text-[11px] text-ink-400 border-b border-white/5">Lo sirve: {waiter(t.order)}</div>}
+            {waiter(t.order) && <div className="px-3 py-1 text-[11px] text-ink-400 border-b border-line">Lo sirve: {waiter(t.order)}</div>}
             <ul className="p-2 flex flex-col gap-1">
               {t.items.map((it) => (
                 <li key={it.id} className="flex items-center gap-2">
@@ -78,7 +78,7 @@ function Drinks({ state, now }: { state: State; now: number }) {
                 </li>
               ))}
             </ul>
-            <footer className="p-2 border-t border-white/10">
+            <footer className="p-2 border-t border-line">
               <button className="btn btn-success w-full btn-sm" onClick={() => dispatch({ type: 'partida/listo_todo', orderId: t.order.id, stationId: barra!.id })}>
                 <Check size={13} /> Todas listas para {waiter(t.order) ?? 'sala'}
               </button>
@@ -107,7 +107,7 @@ function Takeaway({ state, now }: { state: State; now: number }) {
           return (
             <article key={o.id} className={cx('card overflow-hidden', complete && 'ring-2 ring-emerald-400/60')}>
               <TicketHeader state={state} order={o} now={now} items={live} right={<Badge color={o.type === 'domicilio' ? '#38bdf8' : '#a78bfa'}>{o.type === 'domicilio' ? <><Bike size={11} /> domicilio</> : <><ShoppingBag size={11} /> recogida</>}</Badge>} />
-              <div className="px-3 py-2 text-xs text-ink-300 border-b border-white/5 flex flex-wrap gap-x-4 gap-y-0.5">
+              <div className="px-3 py-2 text-xs text-ink-300 border-b border-line flex flex-wrap gap-x-4 gap-y-0.5">
                 {o.customer?.phone && <span>📞 {o.customer.phone}</span>}
                 {o.customer?.address && <span>📍 {o.customer.address}</span>}
                 {o.customer?.pickupAt && <span>🕒 recoge a las {new Date(o.customer.pickupAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })} ({fmtDuration(Math.max(0, o.customer.pickupAt - now))})</span>}
@@ -121,8 +121,8 @@ function Takeaway({ state, now }: { state: State; now: number }) {
                   </li>
                 ))}
               </ul>
-              <footer className="p-2 border-t border-white/10 flex items-center gap-2">
-                <div className="flex-1 text-sm tabular text-ink-300">{ready}/{live.length} listos · <span className="font-semibold text-white">{fmtMoney(orderTotal(o), state.config.currency)}</span></div>
+              <footer className="p-2 border-t border-line flex items-center gap-2">
+                <div className="flex-1 text-sm tabular text-ink-300">{ready}/{live.length} listos · <span className="font-semibold text-ink-100">{fmtMoney(orderTotal(o), state.config.currency)}</span></div>
                 <button className="btn btn-success btn-sm" disabled={!complete} onClick={() => dispatch({ type: 'pase/servida', orderId: o.id })}>
                   <Check size={13} /> {o.type === 'domicilio' ? 'Salió el repartidor' : 'Entregado al cliente'}
                 </button>

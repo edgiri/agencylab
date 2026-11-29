@@ -27,7 +27,7 @@ export function AppShell({ children, title, actions, targets }: { children: Reac
 
   return (
     <div className="h-full flex flex-col lg:flex-row bg-ink-950">
-      <nav className="shrink-0 lg:w-[76px] border-b lg:border-b-0 lg:border-r border-white/[0.06] bg-ink-900/60 flex lg:flex-col items-center gap-1 px-2 py-2 lg:py-4 overflow-x-auto">
+      <nav className="shrink-0 lg:w-[76px] border-b lg:border-b-0 lg:border-r border-line bg-white flex lg:flex-col items-center gap-1 px-2 py-2 lg:py-4 overflow-x-auto">
         <Link to="/" className="hidden lg:flex size-10 rounded-xl bg-tomato-500 items-center justify-center mb-3 shadow-[0_8px_30px_-8px_rgb(242_74_56/0.8)]" title="Web">
           <TomatoMark />
         </Link>
@@ -40,7 +40,7 @@ export function AppShell({ children, title, actions, targets }: { children: Reac
               className={({ isActive }) =>
                 cx(
                   'relative flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[10px] font-semibold uppercase tracking-wider transition min-w-[64px]',
-                  isActive ? 'bg-white/10 text-white' : 'text-ink-400 hover:text-ink-100 hover:bg-white/5',
+                  isActive ? 'bg-ink-100 text-white' : 'text-ink-400 hover:text-ink-100 hover:bg-surface-2',
                 )
               }
             >
@@ -53,7 +53,7 @@ export function AppShell({ children, title, actions, targets }: { children: Reac
           )
         })}
         <div className="hidden lg:block flex-1" />
-        <NavLink to="/mesa" className="flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-ink-400 hover:text-ink-100 hover:bg-white/5 min-w-[64px]" title="App del cliente">
+        <NavLink to="/mesa" className="flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-ink-400 hover:text-ink-100 hover:bg-surface-2 min-w-[64px]" title="App del cliente">
           <Smartphone size={18} />
           Cliente
         </NavLink>
@@ -64,7 +64,7 @@ export function AppShell({ children, title, actions, targets }: { children: Reac
       </nav>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="shrink-0 flex items-center gap-3 px-4 lg:px-6 h-14 border-b border-white/[0.06] bg-ink-900/40 backdrop-blur">
+        <header className="shrink-0 flex items-center gap-3 px-4 lg:px-6 h-14 border-b border-line bg-white/85 backdrop-blur">
           <div className="min-w-0 flex-1 flex items-center gap-3">
             <h1 className="font-display text-lg font-semibold tracking-tight truncate">{title}</h1>
             <span className="hidden sm:inline text-xs text-ink-500 truncate">{state?.config.name}</span>
@@ -78,7 +78,7 @@ export function AppShell({ children, title, actions, targets }: { children: Reac
             <Bell size={16} className={critical ? 'animate-pulse-soft' : ''} />
             <span className="hidden sm:inline">Avisos</span>
             {unack.length > 0 && (
-              <span className={cx('min-w-5 h-5 px-1.5 rounded-full text-[11px] grid place-items-center font-bold', critical ? 'bg-tomato-500 text-white' : 'bg-white/15')}>
+              <span className={cx('min-w-5 h-5 px-1.5 rounded-full text-[11px] grid place-items-center font-bold', critical ? 'bg-tomato-500 text-white' : 'bg-surface-3')}>
                 {unack.length}
               </span>
             )}

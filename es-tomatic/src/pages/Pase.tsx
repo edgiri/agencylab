@@ -50,7 +50,7 @@ function PaseBoard({ state, now }: { state: State; now: number }) {
             <article key={t.order.id} className={cx('card overflow-hidden ring-2', t.called ? 'ring-sky-400/50' : 'ring-emerald-400/60 shadow-[0_0_40px_-10px_rgb(52_211_153/0.5)]')}>
               <TicketHeader state={state} order={t.order} now={now} items={t.items} right={<Badge color={t.called ? '#38bdf8' : '#34d399'}>{t.called ? 'avisado' : 'completa'}</Badge>} />
               <ItemList items={t.items} state={state} />
-              <footer className="p-2 border-t border-white/10 flex flex-col gap-1.5">
+              <footer className="p-2 border-t border-line flex flex-col gap-1.5">
                 {!t.called ? (
                   <button className="btn btn-success" onClick={() => dispatch({ type: 'pase/llamar', orderId: t.order.id })}>
                     <Bell size={15} /> Llamar a {waiterFor(state, t.order) ?? 'sala'}

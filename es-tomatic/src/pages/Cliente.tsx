@@ -47,14 +47,14 @@ export default function Cliente() {
   // ── Pantalla de código ──────────────────────────────────────────────────
   if (!session) {
     return (
-      <div className="min-h-full bg-[radial-gradient(ellipse_at_top,rgba(242,74,56,0.25),transparent_55%)] flex flex-col items-center justify-center p-6">
+      <div className="min-h-full bg-[radial-gradient(ellipse_at_top,rgba(232,65,47,0.10),transparent_55%)] flex flex-col items-center justify-center p-6">
         <div className="w-full max-w-sm flex flex-col items-center text-center animate-rise">
           <div className="size-16 rounded-2xl bg-tomato-500 grid place-items-center shadow-[0_12px_40px_-10px_rgb(242_74_56/0.9)] mb-5"><TomatoMark size={38} /></div>
           <h1 className="font-display text-3xl font-semibold tracking-tight">{state?.config.name ?? 'Bienvenido'}</h1>
           <p className="text-ink-400 mt-1 text-sm">Introduce el código de tu mesa para pedir desde el móvil</p>
           <div className="flex gap-2 mt-6">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className={cx('size-14 rounded-2xl border-2 grid place-items-center font-mono text-2xl font-bold', code[i] ? 'border-tomato-500 bg-tomato-500/10' : 'border-white/15 bg-ink-900')}>
+              <div key={i} className={cx('size-14 rounded-2xl border-2 grid place-items-center font-mono text-2xl font-bold', code[i] ? 'border-tomato-500 bg-tomato-500/10' : 'border-line-strong bg-ink-900')}>
                 {code[i] ?? ''}
               </div>
             ))}
@@ -69,7 +69,7 @@ export default function Cliente() {
               ) : (
                 <button
                   key={i}
-                  className="h-14 rounded-2xl bg-ink-900 border border-white/10 text-xl font-semibold active:bg-ink-700 grid place-items-center"
+                  className="h-14 rounded-2xl bg-ink-900 border border-line text-xl font-semibold active:bg-ink-700 grid place-items-center"
                   onClick={() => {
                     if (k === 'del') return setCode((c) => c.slice(0, -1))
                     const next = (code + k).slice(0, 4)
@@ -95,8 +95,8 @@ export default function Cliente() {
   const inProgress = liveItems.filter((i) => i.status !== 'servido').length
 
   return (
-    <div className="h-full flex flex-col max-w-xl mx-auto bg-ink-950 sm:border-x border-white/[0.06]">
-      <header className="shrink-0 px-4 pt-4 pb-3 border-b border-white/[0.06] bg-[radial-gradient(ellipse_at_top_left,rgba(242,74,56,0.18),transparent_60%)]">
+    <div className="h-full flex flex-col max-w-xl mx-auto bg-ink-950 sm:border-x border-line">
+      <header className="shrink-0 px-4 pt-4 pb-3 border-b border-line bg-[radial-gradient(ellipse_at_top_left,rgba(232,65,47,0.08),transparent_60%)]">
         <div className="flex items-center gap-3">
           <div className="size-10 rounded-xl bg-tomato-500 grid place-items-center"><TomatoMark size={24} /></div>
           <div className="flex-1 min-w-0">
@@ -131,10 +131,10 @@ export default function Cliente() {
           </button>
         </div>
         <div className="flex gap-1 mt-3">
-          <button onClick={() => setTab('carta')} className={cx('flex-1 rounded-xl py-2 text-sm font-semibold', tab === 'carta' ? 'bg-white text-ink-950' : 'bg-white/5 text-ink-300')}>
+          <button onClick={() => setTab('carta')} className={cx('flex-1 rounded-xl py-2 text-sm font-semibold', tab === 'carta' ? 'bg-ink-100 text-white' : 'bg-surface-2 text-ink-300')}>
             Carta
           </button>
-          <button onClick={() => setTab('pedidos')} className={cx('flex-1 rounded-xl py-2 text-sm font-semibold inline-flex items-center justify-center gap-2', tab === 'pedidos' ? 'bg-white text-ink-950' : 'bg-white/5 text-ink-300')}>
+          <button onClick={() => setTab('pedidos')} className={cx('flex-1 rounded-xl py-2 text-sm font-semibold inline-flex items-center justify-center gap-2', tab === 'pedidos' ? 'bg-ink-100 text-white' : 'bg-surface-2 text-ink-300')}>
             Mis pedidos {inProgress > 0 && <span className="size-5 rounded-full bg-tomato-500 text-white text-[11px] grid place-items-center">{inProgress}</span>}
           </button>
         </div>
@@ -179,14 +179,14 @@ export default function Cliente() {
             ))}
             {orders.length > 0 && (
               <div className="text-right text-sm text-ink-300 tabular">
-                Total <span className="font-semibold text-white text-lg">{fmtMoney(total, state!.config.currency)}</span>
+                Total <span className="font-semibold text-ink-100 text-lg">{fmtMoney(total, state!.config.currency)}</span>
               </div>
             )}
           </div>
         )}
       </div>
 
-      {toast && <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white text-ink-950 font-semibold text-sm rounded-full px-4 py-2 shadow-xl animate-rise z-50">{toast}</div>}
+      {toast && <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-ink-100 text-white font-semibold text-sm rounded-full px-4 py-2 shadow-xl animate-rise z-50">{toast}</div>}
     </div>
   )
 }

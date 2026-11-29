@@ -13,15 +13,15 @@ export function FloorPlan2D({ views, zones, selectedId, onSelect, now, scale = 4
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-full" style={{ maxHeight: '100%' }}>
       <defs>
         <pattern id="grid" width={scale} height={scale} patternUnits="userSpaceOnUse">
-          <path d={`M ${scale} 0 L 0 0 0 ${scale}`} fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+          <path d={`M ${scale} 0 L 0 0 0 ${scale}`} fill="none" stroke="rgba(15,19,25,0.06)" strokeWidth="1" />
         </pattern>
       </defs>
       <g transform="translate(20,20)">
         {zones.map((z) => (
           <g key={z.id}>
-            <rect x={z.x * scale} y={z.z * scale} width={z.width * scale} height={z.depth * scale} rx={10} fill={z.color} opacity={0.35} />
+            <rect x={z.x * scale} y={z.z * scale} width={z.width * scale} height={z.depth * scale} rx={10} fill={z.color} />
             <rect x={z.x * scale} y={z.z * scale} width={z.width * scale} height={z.depth * scale} rx={10} fill="url(#grid)" />
-            <text x={z.x * scale + 12} y={z.z * scale + 20} fill="rgba(255,255,255,0.6)" fontSize="11" fontWeight="700" letterSpacing="2">
+            <text x={z.x * scale + 12} y={z.z * scale + 20} fill="rgba(15,19,25,0.5)" fontSize="11" fontWeight="700" letterSpacing="2">
               {z.name.toUpperCase()}
             </text>
           </g>
@@ -32,25 +32,25 @@ export function FloorPlan2D({ views, zones, selectedId, onSelect, now, scale = 4
           const cy = (z.z + t.z) * scale
           const w = t.w * scale
           const d = t.d * scale
-          const color = s ? SESSION_COLOR[s.status] : '#6b6262'
+          const color = s ? SESSION_COLOR[s.status] : '#ffffff'
           const sel = selectedId === t.id
           return (
             <g key={t.id} transform={`translate(${cx},${cy}) rotate(${t.rotation})`} className="cursor-pointer" onClick={() => onSelect(t.id)}>
               {t.shape === 'round' ? (
-                <circle r={Math.max(w, d) / 2} fill={color} opacity={s ? 0.9 : 0.5} stroke={sel ? '#fff' : 'rgba(0,0,0,0.4)'} strokeWidth={sel ? 3 : 1} />
+                <circle r={Math.max(w, d) / 2} fill={color} stroke={sel ? '#0f1319' : 'rgba(15,19,25,0.35)'} strokeWidth={sel ? 3 : 1} />
               ) : (
-                <rect x={-w / 2} y={-d / 2} width={w} height={d} rx={6} fill={color} opacity={s ? 0.9 : 0.5} stroke={sel ? '#fff' : 'rgba(0,0,0,0.4)'} strokeWidth={sel ? 3 : 1} />
+                <rect x={-w / 2} y={-d / 2} width={w} height={d} rx={6} fill={color} stroke={sel ? '#0f1319' : 'rgba(15,19,25,0.35)'} strokeWidth={sel ? 3 : 1} />
               )}
-              <text textAnchor="middle" y={s ? -2 : 4} fill="#0b0a0a" fontSize="12" fontWeight="800">
+              <text textAnchor="middle" y={s ? -2 : 4} fill={s ? "#ffffff" : "#0f1319"} fontSize="12" fontWeight="800">
                 {t.label ?? t.number}
               </text>
               {s && (
-                <text textAnchor="middle" y={11} fill="#0b0a0a" fontSize="9" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+                <text textAnchor="middle" y={11} fill="#ffffff" fontSize="9" fontWeight="600" fontFamily="JetBrains Mono, monospace">
                   {fmtDuration(now - s.openedAt)}
                 </text>
               )}
               {topAlert && (
-                <circle cx={w / 2} cy={-d / 2} r={6} fill={PRIORITY_COLOR[topAlert.priority]} stroke="#0b0a0a" strokeWidth={1.5}>
+                <circle cx={w / 2} cy={-d / 2} r={6} fill={PRIORITY_COLOR[topAlert.priority]} stroke="#ffffff" strokeWidth={1.5}>
                   <animate attributeName="r" values="5;7;5" dur="1.2s" repeatCount="indefinite" />
                 </circle>
               )}

@@ -61,7 +61,7 @@ export default function Sala() {
       {state && (
         <div className="h-full flex flex-col xl:flex-row">
           {/* Plano */}
-          <section className="relative flex-1 min-h-[52vh] xl:min-h-0 bg-[radial-gradient(ellipse_at_top,rgba(242,74,56,0.10),transparent_55%),radial-gradient(ellipse_at_bottom,rgba(56,189,248,0.08),transparent_60%)]">
+          <section className="relative flex-1 min-h-[52vh] xl:min-h-0 lab-grid bg-ink-950">
             <div className="absolute inset-0">
               {mode === '3d' ? (
                 <FloorPlan3D views={shownViews} zones={shownZones} selectedId={tableId} onSelect={select} now={now} />
@@ -81,16 +81,16 @@ export default function Sala() {
             {/* Leyenda */}
             <div className="absolute bottom-3 left-3 hidden sm:flex gap-2 flex-wrap text-[11px]">
               {(['sentados', 'pedido', 'comiendo', 'postres', 'cuenta', 'pagado'] as SessionStatus[]).map((s) => (
-                <span key={s} className="inline-flex items-center gap-1.5 rounded-full bg-black/50 backdrop-blur px-2 py-1 border border-white/10">
+                <span key={s} className="inline-flex items-center gap-1.5 rounded-full bg-white/85 backdrop-blur px-2 py-1 border border-line">
                   <span className="size-2 rounded-full" style={{ background: SESSION_COLOR[s] }} /> {SESSION_LABEL[s]}
                 </span>
               ))}
             </div>
-            {mode === '3d' && <div className="absolute bottom-3 right-3 text-[10px] text-ink-500 bg-black/40 rounded px-2 py-1">Arrastra para girar · rueda para acercar · clic en una mesa</div>}
+            {mode === '3d' && <div className="absolute bottom-3 right-3 text-[10px] text-ink-500 bg-white/85 rounded px-2 py-1">Arrastra para girar · rueda para acercar · clic en una mesa</div>}
           </section>
 
           {/* Panel lateral */}
-          <aside className="xl:w-[400px] shrink-0 border-t xl:border-t-0 xl:border-l border-white/[0.06] bg-ink-900/40 flex flex-col min-h-0">
+          <aside className="xl:w-[400px] shrink-0 border-t xl:border-t-0 xl:border-l border-line bg-ink-900/40 flex flex-col min-h-0">
             <div className="px-4 pt-3 pb-2 flex items-center gap-2">
               <Segmented
                 value={tab}
@@ -131,7 +131,7 @@ export default function Sala() {
 
 function ZoneChip({ active, onClick, label, color, count, total }: { active: boolean; onClick: () => void; label: string; color?: string; count?: number; total?: number }) {
   return (
-    <button onClick={onClick} className={cx('rounded-full px-3 py-1.5 text-xs font-semibold backdrop-blur border transition inline-flex items-center gap-1.5', active ? 'bg-white text-ink-950 border-white' : 'bg-black/50 border-white/10 text-ink-200 hover:bg-black/70')}>
+    <button onClick={onClick} className={cx('rounded-full px-3 py-1.5 text-xs font-semibold backdrop-blur border transition inline-flex items-center gap-1.5', active ? 'bg-ink-100 text-white border-ink-100' : 'bg-white/85 border-line text-ink-200 hover:bg-white')}>
       {color && <span className="size-2 rounded-full" style={{ background: color }} />}
       {label}
       {count !== undefined && <span className={cx('tabular', active ? 'text-ink-600' : 'text-ink-400')}>{count}/{total}</span>}
@@ -157,7 +157,7 @@ function TableList({ views, now, onSelect }: { views: TableView[]; now: number; 
         const s = v.session!
         const color = SESSION_COLOR[s.status]
         return (
-          <button key={v.table.id} onClick={() => onSelect(v.table.id)} className="card text-left px-3 py-2.5 hover:border-white/20 transition flex items-center gap-3" style={{ borderLeft: `3px solid ${color}` }}>
+          <button key={v.table.id} onClick={() => onSelect(v.table.id)} className="card text-left px-3 py-2.5 hover:border-line-strong transition flex items-center gap-3" style={{ borderLeft: `3px solid ${color}` }}>
             <div className="size-10 rounded-xl grid place-items-center font-bold text-sm shrink-0" style={{ background: `color-mix(in oklab, ${color} 20%, transparent)`, color }}>
               {v.table.label ? v.table.label.replace('Barra ', 'B') : v.table.number}
             </div>
@@ -182,7 +182,7 @@ function TableList({ views, now, onSelect }: { views: TableView[]; now: number; 
           <div className="label mb-1.5">Libres ({free.length})</div>
           <div className="flex flex-wrap gap-1.5">
             {free.map((v) => (
-              <button key={v.table.id} onClick={() => onSelect(v.table.id)} className="rounded-lg bg-ink-800 hover:bg-ink-700 border border-white/5 px-2.5 py-1.5 text-xs font-semibold">
+              <button key={v.table.id} onClick={() => onSelect(v.table.id)} className="rounded-lg bg-ink-800 hover:bg-ink-700 border border-line px-2.5 py-1.5 text-xs font-semibold">
                 {v.table.label ?? `M${v.table.number}`} <span className="text-ink-500">· {v.table.seats}</span>
               </button>
             ))}
