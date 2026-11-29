@@ -52,7 +52,7 @@ function PaseBoard({ state, now }: { state: State; now: number }) {
               <ItemList items={t.items} state={state} />
               <footer className="p-2 border-t border-line flex flex-col gap-1.5">
                 {!t.called ? (
-                  <button className="btn btn-success" onClick={() => dispatch({ type: 'pase/llamar', orderId: t.order.id })}>
+                  <button className="btn btn-primary" onClick={() => dispatch({ type: 'pase/llamar', orderId: t.order.id })}>
                     <Bell size={15} /> Llamar a {waiterFor(state, t.order) ?? 'sala'}
                   </button>
                 ) : (
