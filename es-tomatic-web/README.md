@@ -1,9 +1,9 @@
 # Web de Es Tomàtic · propuesta
 
-Página estática de una sola pieza (`index.html` + `img/`) con la carta real del restaurante, extraída de su menú digital (Ágora SmartMenu) el 5 de diciembre de 2026.
+Página estática (`index.html` + `img/`) inspirada en el reel de referencia: tabla de madera que gira con el dedo, ficha de cada pizza (ingredientes, alérgenos, precio), panel "Añadir al pedido" con envío a mesa por código, carta completa con precios reales, reservas y ubicación.
 
-- `generar.py` vuelve a generar `index.html` a partir de `datos/carta.json` (categorías, platos, descripciones, precios y alérgenos) y `datos/product-images.json` (platos con foto).
-- Las fotos de `img/` proceden de la web actual (estomatic.com) y del menú digital, optimizadas a 1600 px.
-- Para publicar basta con subir la carpeta a cualquier hosting estático.
+- `generar.py` genera `index.html` a partir de `datos/carta.json` (carta real extraída del menú digital Ágora SmartMenu del restaurante, 5 dic 2026).
+- `pizzas3d.py` + `render-pizzas.cjs` crean las pizzas 3D ilustradas (`img/pz-*.webp`). Se pueden sustituir por renders de Higgsfield u otro generador: vista cenital, fondo transparente, 1000×1000.
+- Las fotos de la web actual no se usan salvo la fachada del local (`img/es-tomatic.jpg`).
 
-Pendiente para la versión final: horarios de apertura de temporada, versiones en catalán e inglés, textos legales y enlace de reserva o pedido online si lo hubiera.
+Integración prevista con el sistema de sala y cocina (`../es-tomatic`): "Enviar a mi mesa" llamará a `POST /api/actions` con `comanda/crear` (source `cliente`, `sessionId` resuelto desde el código de mesa con `GET /api/mesa/:codigo`); la reserva creará una entrada para el maître. En esta vista previa ambos pasos se simulan.
