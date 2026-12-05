@@ -1,0 +1,1395 @@
+[
+ {
+  "name": "PARA COMPARTIR",
+  "desc": "",
+  "home": true,
+  "items": [
+   {
+    "id": 11,
+    "name": "Nachos",
+    "desc": "con queso y nuestra salsa picante",
+    "price": 12.5,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 18,
+    "name": "NACHOS MEXICANOS",
+    "desc": "Nachos mexicana, chili con carne, pico de gallo, jalapeños y guacamole.",
+    "price": 15.9,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 14,
+    "name": "CROQUETAS JAMÓN",
+    "desc": "5 undiades.",
+    "price": 11.75,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 15,
+    "name": "CROQUETAS KEBAB",
+    "desc": "5 undiades.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 19,
+    "name": "TIRAS DE POLLO",
+    "desc": "Con salsa de mostaza y miel.",
+    "price": 10.4,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 512,
+    "name": "ALITAS DE POLLO",
+    "desc": "Alitas de pollo con salsa texana",
+    "price": 10,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 1683,
+    "name": "CROQUETAS JAMÓN Y POLLO",
+    "desc": "5 unidades.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 1684,
+    "name": "CROQUETAS SERRANAS",
+    "desc": "5 undiades.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "ENSALADAS",
+  "desc": "",
+  "home": true,
+  "items": [
+   {
+    "id": 2,
+    "name": "ENSALADA QUESO DE CABRA",
+    "desc": "Lechuga, nueces, manzana, piña, queso cabra y vinagreta de fresa.",
+    "price": 13.5,
+    "img": true,
+    "allergens": []
+   },
+   {
+    "id": 3,
+    "name": "ENSALADA CESAR",
+    "desc": "Lechuga, pollo, salsa César, anchoas y parmesano.",
+    "price": 14.2,
+    "img": false,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 645,
+    "name": "ENSALADA BURRATA",
+    "desc": "Burrata, lechuga, tomate cherry, nueces, pollo crujiente y vinagre balsámico",
+    "price": 14.9,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "PATATAS FRITAS",
+  "desc": "",
+  "home": true,
+  "items": [
+   {
+    "id": 67,
+    "name": "BRAVAS",
+    "desc": "",
+    "price": 6.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 69,
+    "name": "PAPAS",
+    "desc": "",
+    "price": 5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 71,
+    "name": "1 SALSA EXTRA",
+    "desc": "",
+    "price": 1.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 72,
+    "name": "1/2 BRAVAS",
+    "desc": "Patatas",
+    "price": 4,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 654,
+    "name": "PATATAS PORKY",
+    "desc": "Patatas fritas con pulled pork, pico de gallo, alioli y salsa barbacoa.",
+    "price": 9.8,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "A BOCADOS",
+  "desc": "",
+  "home": true,
+  "items": [
+   {
+    "id": 22,
+    "name": "CREPE JAMON Y QUESO",
+    "desc": "",
+    "price": 9,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 44,
+    "name": "KEBAB",
+    "desc": "Carne con lechuga, tomate, cebolla y dos salsas: yogur y picante. (Suplementos: extra carne, doble carne o solo carne +0,80€)",
+    "price": 9.4,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 655,
+    "name": "KEBAB RANCHERO",
+    "desc": "Pan de Pita relleno de carne cochinita pibil, tomate, cebolla, lechuga, guacamole y salsa mexicana",
+    "price": 9.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 656,
+    "name": "KEBAB CAROLINA",
+    "desc": "Pan de Pita relleno de pulled pork, tomate, cebolla cruda, lechuga, salsa de bacon y salsa barbacoa.",
+    "price": 10,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 658,
+    "name": "FOCACCIA DIVA",
+    "desc": "Focaccia rellena de mortadela italiana, burrata, pistacho picado, pesto y rúcula fresca.",
+    "price": 13.2,
+    "img": false,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 659,
+    "name": "FOCACCIA VERONA",
+    "desc": "Focaccia rellena de pastrami, cebolla pochada, tomate, rúcula fresca y salsa pepperfumé (pimientos asados)",
+    "price": 14.1,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 675,
+    "name": "FOCACCIA VERMELLA",
+    "desc": "Focaccia rellena de mortadela italiana, burrata, pistacho picado, pesto y rúcula fresca.",
+    "price": 11,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "HAMBURGUESAS",
+  "desc": "Elaboradas artesanalmente, de los mejores cortes de Ternera de Menorca.",
+  "home": true,
+  "items": [
+   {
+    "id": 43,
+    "name": "HAMB. VEGETARIANA",
+    "desc": "Espinacas, cebolla, huevo, queso Mahón y salsa vegetal.",
+    "price": 12.1,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 47,
+    "name": "HAMBURGUESA ESPECIAL",
+    "desc": "Tomate, lechuga y cebolla.",
+    "price": 9.5,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 48,
+    "name": "HAMB. ESPECIAL QUESO",
+    "desc": "Tomate, lechuga, cebolla y queso D.O.Mahón-Menorca",
+    "price": 10.1,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 54,
+    "name": "HAMBURGUESA GOURMET 200GR",
+    "desc": "Cebolla caramelizada, queso D.O. Mahón- Menorca y salsa Es Tomàtic.",
+    "price": 12.7,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 57,
+    "name": "HAMBURGUESA ES TOMÀTIC",
+    "desc": "Tomate, lechuga, cebolla pochada y queso D.O. Mahón-Menorca.",
+    "price": 13.4,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 58,
+    "name": "HAMBURGUESA SIBARITA 200GR",
+    "desc": "Queso parmesano, bacon, cebolla y rúcula.",
+    "price": 13.6,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 59,
+    "name": "HAMBURGUESA DELUXE 200GR",
+    "desc": "Queso de cabra, cebolla pochada, tomates secos y rúcula.",
+    "price": 13.3,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 66,
+    "name": "HAMB. AMERICANA 200GR",
+    "desc": "Pulled pork, bacon, cebolla roja y salsa barbacoa.",
+    "price": 13.4,
+    "img": false,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 628,
+    "name": "HAMBURGUESA DE POLLO",
+    "desc": "Pechuga de pollo crujiente, rúcula fresca, tomate, queso D.O. Mahón-Menorca y mahonesa",
+    "price": 13.4,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 652,
+    "name": "MENU HAMBURGUESA",
+    "desc": "Tomate, lechuga, cebolla pochada y queso D.O. Mahón-Menorca.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 677,
+    "name": "HAMBURGUESA FLORIDA",
+    "desc": "Queso brie, doble de bacon, cebolla caramelizada y salsa mostaza y miel",
+    "price": 13.3,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "SMASHED BURGERS",
+  "desc": "Elaboradas con dos bolas de ternera premium local aplastadas en la plancha. El resultado es una textura crujiente por fuera y tierna por dentro, lo que multiplica los matices de sabor. Le añadimos mucho queso fundidísimo, nuestra salsa secreta y, junto con algún otro ingrediente que aporte personalidad, lo emparedamos todo entre las dos mitades de un pan brioche con toques de mantequilla.",
+  "home": true,
+  "items": [
+   {
+    "id": 61,
+    "name": "BURGER FRESH JAZZ",
+    "desc": "Dos bolas de carne de ternera de Menorca de 100 gr cada una, 2 lonchas de queso Chédar americano, guacamole, pico de gallo y pimiento rojo asado. Fresca y sabrosa en partes iguales.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 62,
+    "name": "BURGER CLASSIC BLUES",
+    "desc": "Dos bolas de carne de ternera de Menorca de 100 gr cada una, 2 lonchas de queso Chédar americano, bacon crujiente, cebolla frita, lechuga iceberg en juliana y tomate de la huerta.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 63,
+    "name": "BURGER ROCK MAC",
+    "desc": "Dos bolas de carne de ternera de Menorca de 100 gr cada una, 2 lonchas de queso Chédar americano, cebolla fresca, pepinillos agridulces, lechuga iceberg en juliana y nuestra salsa secreta.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "PIZZAS",
+  "desc": "Todas nuestras pizzas llevan tomate, mozzarella y orégano.",
+  "home": true,
+  "items": [
+   {
+    "id": 76,
+    "name": "PIZZA ROMANA",
+    "desc": "PIzza artesana de Jamón york",
+    "price": 12.6,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 77,
+    "name": "PIZZA CAPRICHOSA",
+    "desc": "Champiñones, jamón york, salami y cebolla.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 78,
+    "name": "PIZZA 3 QUESOS",
+    "desc": "Queso roquefort, queso D.O. Mahón- Menorca y parmesano.",
+    "price": 13.4,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 79,
+    "name": "PIZZA MENORQUINA",
+    "desc": "Queso D.O. Mahón Menorca y sobrasada can Lao.",
+    "price": 13.1,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 81,
+    "name": "PIZZA VEGETARIANA",
+    "desc": "Pimiento, calabacín, cebolla roja y tomates cherry.",
+    "price": 12.9,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 82,
+    "name": "PIZZA MAR",
+    "desc": "Atún, anchoas y gambas.",
+    "price": 14.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 83,
+    "name": "PIZZA HAWAIANA",
+    "desc": "Jamón york y piña.",
+    "price": 13.1,
+    "img": true,
+    "allergens": [
+     "Gluten"
+    ]
+   },
+   {
+    "id": 86,
+    "name": "PIZZA LIGERA",
+    "desc": "Espinacas frescas, pimiento rojo, cebolla y queso de cabra.",
+    "price": 13,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 90,
+    "name": "PIZZA MISURI",
+    "desc": "Pulled Pork, cebolla y queso Mahón",
+    "price": 14.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 93,
+    "name": "PIZZA TEXANA",
+    "desc": "Bacon artesano y cebolla",
+    "price": 13.1,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 101,
+    "name": "PIZZA MANCHEGA",
+    "desc": "Pisto de verduras, queso de cabra y pollo",
+    "price": 14.4,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 149,
+    "name": "PIZZA CAMPERA",
+    "desc": "“Botifarra”, champiñones, cebolla pochada, queso feta y huevo de codorniz.",
+    "price": 13.4,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "PIZZAS ARTESANAS GOURMET",
+  "desc": "Todas nuestras pizzas llevan tomate, mozzarella y orégano.",
+  "home": true,
+  "items": [
+   {
+    "id": 85,
+    "name": "PIZZA ES TOMÀTIC",
+    "desc": "Tomates secos, salsa pesto y parmesano.",
+    "price": 14.4,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 87,
+    "name": "PIZZA GRANJERA",
+    "desc": "Pollo, queso brie y rodaja de tomate.",
+    "price": 14.1,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 94,
+    "name": "PIZZA KEBAB",
+    "desc": "Carne de kebab, rodaja de tomate y cebolla",
+    "price": 14.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 103,
+    "name": "PIZZA FRANCESA",
+    "desc": "Beicon artesano, queso brie y rúcula fresca",
+    "price": 14.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 126,
+    "name": "PIZZA MEXICANA",
+    "desc": "Chili con carne, cebolla y pimiento rojo.",
+    "price": 14.4,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 135,
+    "name": "PIZZA URBANA",
+    "desc": "Pollo, bacon artesano y salsa barbacoa.",
+    "price": 14.7,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 145,
+    "name": "PIZZA PIAMONTE",
+    "desc": "Panceta de cerdo braseada, champiñones, queso parmigiano reggiano y rúcula",
+    "price": 14.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 152,
+    "name": "PIZZA ITALIANA",
+    "desc": "Rodaja de tomate, rúcula, queso de cabra y pimiento rojo.",
+    "price": 12.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 1682,
+    "name": "PIZZA SALMON",
+    "desc": "Salmón ahumado y cebolla cruda",
+    "price": 14.6,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "POSTRES ARTESANOS",
+  "desc": "",
+  "home": true,
+  "items": [
+   {
+    "id": 179,
+    "name": "TIRAMISU LOTUS",
+    "desc": "",
+    "price": 6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 619,
+    "name": "TARTA CHOCOLATE",
+    "desc": "",
+    "price": 5.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 663,
+    "name": "TIRAMISU CASERO",
+    "desc": "",
+    "price": 5.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 664,
+    "name": "TARTA DE GALLETAS",
+    "desc": "",
+    "price": 5.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 1678,
+    "name": "Pastel de Queso",
+    "desc": "",
+    "price": 5.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 1679,
+    "name": "BOMBON ROICHER",
+    "desc": "",
+    "price": 6,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "CREPES DULCES",
+  "desc": "",
+  "home": true,
+  "items": [
+   {
+    "id": 154,
+    "name": "CREPE AZUCAR",
+    "desc": "",
+    "price": 4,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 156,
+    "name": "CREPE AZUCAR LIMON",
+    "desc": "",
+    "price": 4.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 157,
+    "name": "CREPE MANZANA AZUCAR",
+    "desc": "",
+    "price": 4.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 160,
+    "name": "CREPE CHOCOLATE FRUTOS SECOS",
+    "desc": "",
+    "price": 5.9,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 161,
+    "name": "CREPE CHOCOLATE PERA",
+    "desc": "",
+    "price": 5.9,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 162,
+    "name": "CREPE LECHE CONDENSADA",
+    "desc": "",
+    "price": 5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 163,
+    "name": "CREPE DULCE DE LECHE",
+    "desc": "",
+    "price": 5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 164,
+    "name": "CREPE MIEL",
+    "desc": "",
+    "price": 4.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 165,
+    "name": "CREPE NATA NUECES",
+    "desc": "",
+    "price": 6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 168,
+    "name": "CREPE NUTELLA",
+    "desc": "",
+    "price": 5.5,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "HELADOS LA MENORQUINA",
+  "desc": "",
+  "home": true,
+  "items": [
+   {
+    "id": 186,
+    "name": "POLO LIMON",
+    "desc": "",
+    "price": 2.7,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 187,
+    "name": "POLO FRUTOS ROJOS",
+    "desc": "",
+    "price": 2.7,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 189,
+    "name": "POLO SANDIA",
+    "desc": "",
+    "price": 2.1,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 190,
+    "name": "AUPA FRESA",
+    "desc": "",
+    "price": 2.1,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 191,
+    "name": "AUPA LIMA LIMON",
+    "desc": "",
+    "price": 2.1,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 192,
+    "name": "MINI POLOS",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 194,
+    "name": "TRUFO FRAMBUESA",
+    "desc": "",
+    "price": 3.2,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 195,
+    "name": "TRUFO NATA",
+    "desc": "",
+    "price": 3.2,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 196,
+    "name": "TRUFO BLANCO",
+    "desc": "",
+    "price": 3.2,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 197,
+    "name": "TRUFO ALMENDRADO",
+    "desc": "",
+    "price": 3.2,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 201,
+    "name": "CONO PISTACHO",
+    "desc": "",
+    "price": 3.2,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 203,
+    "name": "CONO COOKIES",
+    "desc": "",
+    "price": 2.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 204,
+    "name": "CONO TRES CHOCOLATES",
+    "desc": "",
+    "price": 2.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 206,
+    "name": "57",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 208,
+    "name": "HELADO CACAOLAT",
+    "desc": "",
+    "price": 2.7,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 209,
+    "name": "STRACCIATELLA",
+    "desc": "",
+    "price": 3.2,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 211,
+    "name": "BOMBON MALLORQUIN",
+    "desc": "",
+    "price": 2.9,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 212,
+    "name": "HONEY COMB",
+    "desc": "",
+    "price": 3.2,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "BEBIDAS",
+  "desc": "",
+  "home": true,
+  "items": []
+ },
+ {
+  "name": "PRINCIPAL",
+  "desc": "",
+  "home": false,
+  "items": [
+   {
+    "id": 180,
+    "name": "DOMICILIO",
+    "desc": "",
+    "price": 1.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 268,
+    "name": "COCA-COLA",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 566,
+    "name": "COCA-COLA ZERO",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 269,
+    "name": "NARANJADA",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 270,
+    "name": "LIMONADA",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 271,
+    "name": "SPRITE",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 272,
+    "name": "TONICA",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 287,
+    "name": "CAÑA",
+    "desc": "",
+    "price": 2.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 292,
+    "name": "CLARA",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 290,
+    "name": "JARRA CERVEZA",
+    "desc": "",
+    "price": 4.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 293,
+    "name": "JARRA XANDI",
+    "desc": "",
+    "price": 4.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 296,
+    "name": "BOHEMIA",
+    "desc": "",
+    "price": 3.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 641,
+    "name": "MEDIANA",
+    "desc": "",
+    "price": 2.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 282,
+    "name": "POMADA FIESTA",
+    "desc": "",
+    "price": 7,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 283,
+    "name": "POMADA PETITA",
+    "desc": "",
+    "price": 5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 299,
+    "name": "CAÑA FIESTA",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 309,
+    "name": "AGUA FIESTA",
+    "desc": "",
+    "price": 1.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 317,
+    "name": "1 L POMADA",
+    "desc": "",
+    "price": 18,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 250,
+    "name": "CORTADO",
+    "desc": "",
+    "price": 1.8,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 248,
+    "name": "CAFE SOLO",
+    "desc": "",
+    "price": 1.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 249,
+    "name": "CAFE CON LECHE",
+    "desc": "",
+    "price": 2,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 281,
+    "name": "LATA REFRESCO",
+    "desc": "",
+    "price": 2.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 312,
+    "name": "G. LIMON LLEVAR",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 313,
+    "name": "G. NARANJA LLEVAR",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 311,
+    "name": "G. LECHE MERENGADA LLEVAR",
+    "desc": "",
+    "price": 2.7,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 315,
+    "name": "G. POMADA LLEVAR",
+    "desc": "",
+    "price": 5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 273,
+    "name": "ZUMOS",
+    "desc": "",
+    "price": 2.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 319,
+    "name": "G. LIMON",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 321,
+    "name": "G. LECHE MERENGADA",
+    "desc": "",
+    "price": 3.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 322,
+    "name": "G. POMADA",
+    "desc": "",
+    "price": 5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 306,
+    "name": "AGUA PEQUEÑA",
+    "desc": "",
+    "price": 1.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 181,
+    "name": "HELADO 1 BOLA",
+    "desc": "",
+    "price": 3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 182,
+    "name": "HELADO 2 BOLAS",
+    "desc": "",
+    "price": 5.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 314,
+    "name": "HORCHATA",
+    "desc": "",
+    "price": 2.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 308,
+    "name": "AGUA CON 1/4",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 305,
+    "name": "AGUA 1/2 L",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 288,
+    "name": "1/5 CERVEZA",
+    "desc": "",
+    "price": 2.3,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 666,
+    "name": "COPA JARRA",
+    "desc": "",
+    "price": 4,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 670,
+    "name": "APEROL SPRITZ",
+    "desc": "",
+    "price": 7,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 676,
+    "name": "VASO LECHE",
+    "desc": "",
+    "price": 1.6,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "VINO TINTO",
+  "desc": "",
+  "home": false,
+  "items": [
+   {
+    "id": 331,
+    "name": "GLORIOSO",
+    "desc": "",
+    "price": 20,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 332,
+    "name": "GLORIOSO RESERVA",
+    "desc": "",
+    "price": 23,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 333,
+    "name": "CUNE CZA",
+    "desc": "",
+    "price": 19,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 639,
+    "name": "LAMBRUSCO TINTO",
+    "desc": "",
+    "price": 15,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 646,
+    "name": "IVANTO",
+    "desc": "",
+    "price": 19.5,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "VINO ROSADO",
+  "desc": "",
+  "home": false,
+  "items": [
+   {
+    "id": 334,
+    "name": "VIÑA REAL ROSADO",
+    "desc": "",
+    "price": 20,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 335,
+    "name": "LAS CAMPANAS ROSADO",
+    "desc": "",
+    "price": 17,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 640,
+    "name": "LAMBRUSCO ROSADO",
+    "desc": "",
+    "price": 17.5,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "VINO BLANCO",
+  "desc": "",
+  "home": false,
+  "items": [
+   {
+    "id": 324,
+    "name": "BLANCO MONOPOLE",
+    "desc": "",
+    "price": 20,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 336,
+    "name": "TAPAS GASTON",
+    "desc": "",
+    "price": 19,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 621,
+    "name": "CUNE BLANCO",
+    "desc": "",
+    "price": 18,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 647,
+    "name": "VICARAL",
+    "desc": "",
+    "price": 17,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "CAVA",
+  "desc": "",
+  "home": false,
+  "items": [
+   {
+    "id": 338,
+    "name": "CAVA ROGER GOULART",
+    "desc": "",
+    "price": 23.5,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ },
+ {
+  "name": "LATAS",
+  "desc": "",
+  "home": false,
+  "items": [
+   {
+    "id": 557,
+    "name": "LATA NESTEA QR",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 558,
+    "name": "LATA AQUARIUM",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 559,
+    "name": "LATA ESTRELLA DAMM",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 560,
+    "name": "LATA COCACOLA",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 561,
+    "name": "LATA COCACOLA ZERO",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 562,
+    "name": "LATA FANTA LIMÓN",
+    "desc": "",
+    "price": 2.6,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 563,
+    "name": "LATA NARANJA",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   },
+   {
+    "id": 564,
+    "name": "LATA SPRITE",
+    "desc": "",
+    "price": 2.5,
+    "img": false,
+    "allergens": []
+   }
+  ]
+ }
+]
