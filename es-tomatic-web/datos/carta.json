@@ -12,6 +12,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -22,6 +25,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -30,7 +36,8 @@
     "desc": "5 undiades.",
     "price": 11.75,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 15,
@@ -38,7 +45,8 @@
     "desc": "5 undiades.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 19,
@@ -47,6 +55,9 @@
     "price": 10.4,
     "img": true,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    },
@@ -58,6 +69,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -66,7 +80,8 @@
     "desc": "5 unidades.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 1684,
@@ -74,7 +89,8 @@
     "desc": "5 undiades.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -89,7 +105,8 @@
     "desc": "Lechuga, nueces, manzana, piña, queso cabra y vinagreta de fresa.",
     "price": 13.5,
     "img": true,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 3,
@@ -98,6 +115,9 @@
     "price": 14.2,
     "img": false,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    },
@@ -108,6 +128,9 @@
     "price": 14.9,
     "img": true,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    }
@@ -124,7 +147,8 @@
     "desc": "",
     "price": 6.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 69,
@@ -132,7 +156,8 @@
     "desc": "",
     "price": 5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 71,
@@ -140,7 +165,8 @@
     "desc": "",
     "price": 1.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 72,
@@ -150,6 +176,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -158,7 +187,8 @@
     "desc": "Patatas fritas con pulled pork, pico de gallo, alioli y salsa barbacoa.",
     "price": 9.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -173,7 +203,8 @@
     "desc": "",
     "price": 9,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 44,
@@ -181,7 +212,8 @@
     "desc": "Carne con lechuga, tomate, cebolla y dos salsas: yogur y picante. (Suplementos: extra carne, doble carne o solo carne +0,80€)",
     "price": 9.4,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 655,
@@ -189,7 +221,8 @@
     "desc": "Pan de Pita relleno de carne cochinita pibil, tomate, cebolla, lechuga, guacamole y salsa mexicana",
     "price": 9.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 656,
@@ -197,7 +230,8 @@
     "desc": "Pan de Pita relleno de pulled pork, tomate, cebolla cruda, lechuga, salsa de bacon y salsa barbacoa.",
     "price": 10,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 658,
@@ -206,6 +240,9 @@
     "price": 13.2,
     "img": false,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    },
@@ -217,6 +254,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -225,7 +265,8 @@
     "desc": "Focaccia rellena de mortadela italiana, burrata, pistacho picado, pesto y rúcula fresca.",
     "price": 11,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -242,6 +283,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -251,6 +295,9 @@
     "price": 9.5,
     "img": true,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    },
@@ -262,6 +309,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -272,6 +322,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -280,7 +333,8 @@
     "desc": "Tomate, lechuga, cebolla pochada y queso D.O. Mahón-Menorca.",
     "price": 13.4,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 58,
@@ -289,6 +343,9 @@
     "price": 13.6,
     "img": true,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    },
@@ -300,6 +357,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -309,6 +369,9 @@
     "price": 13.4,
     "img": false,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    },
@@ -320,6 +383,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -328,7 +394,8 @@
     "desc": "Tomate, lechuga, cebolla pochada y queso D.O. Mahón-Menorca.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 677,
@@ -337,6 +404,9 @@
     "price": 13.3,
     "img": true,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    }
@@ -353,7 +423,8 @@
     "desc": "Dos bolas de carne de ternera de Menorca de 100 gr cada una, 2 lonchas de queso Chédar americano, guacamole, pico de gallo y pimiento rojo asado. Fresca y sabrosa en partes iguales.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 62,
@@ -361,7 +432,8 @@
     "desc": "Dos bolas de carne de ternera de Menorca de 100 gr cada una, 2 lonchas de queso Chédar americano, bacon crujiente, cebolla frita, lechuga iceberg en juliana y tomate de la huerta.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 63,
@@ -369,7 +441,8 @@
     "desc": "Dos bolas de carne de ternera de Menorca de 100 gr cada una, 2 lonchas de queso Chédar americano, cebolla fresca, pepinillos agridulces, lechuga iceberg en juliana y nuestra salsa secreta.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -386,6 +459,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -394,7 +470,8 @@
     "desc": "Champiñones, jamón york, salami y cebolla.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 78,
@@ -403,6 +480,9 @@
     "price": 13.4,
     "img": true,
     "allergens": [
+     "Gluten"
+    ],
+    "al": [
      "Gluten"
     ]
    },
@@ -414,6 +494,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -422,7 +505,8 @@
     "desc": "Pimiento, calabacín, cebolla roja y tomates cherry.",
     "price": 12.9,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 82,
@@ -430,7 +514,8 @@
     "desc": "Atún, anchoas y gambas.",
     "price": 14.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 83,
@@ -440,6 +525,9 @@
     "img": true,
     "allergens": [
      "Gluten"
+    ],
+    "al": [
+     "Gluten"
     ]
    },
    {
@@ -448,7 +536,8 @@
     "desc": "Espinacas frescas, pimiento rojo, cebolla y queso de cabra.",
     "price": 13,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 90,
@@ -456,7 +545,8 @@
     "desc": "Pulled Pork, cebolla y queso Mahón",
     "price": 14.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 93,
@@ -464,7 +554,8 @@
     "desc": "Bacon artesano y cebolla",
     "price": 13.1,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 101,
@@ -472,7 +563,8 @@
     "desc": "Pisto de verduras, queso de cabra y pollo",
     "price": 14.4,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 149,
@@ -480,7 +572,8 @@
     "desc": "“Botifarra”, champiñones, cebolla pochada, queso feta y huevo de codorniz.",
     "price": 13.4,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -495,7 +588,8 @@
     "desc": "Tomates secos, salsa pesto y parmesano.",
     "price": 14.4,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 87,
@@ -503,7 +597,8 @@
     "desc": "Pollo, queso brie y rodaja de tomate.",
     "price": 14.1,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 94,
@@ -511,7 +606,8 @@
     "desc": "Carne de kebab, rodaja de tomate y cebolla",
     "price": 14.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 103,
@@ -519,7 +615,8 @@
     "desc": "Beicon artesano, queso brie y rúcula fresca",
     "price": 14.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 126,
@@ -527,7 +624,8 @@
     "desc": "Chili con carne, cebolla y pimiento rojo.",
     "price": 14.4,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 135,
@@ -535,7 +633,8 @@
     "desc": "Pollo, bacon artesano y salsa barbacoa.",
     "price": 14.7,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 145,
@@ -543,7 +642,8 @@
     "desc": "Panceta de cerdo braseada, champiñones, queso parmigiano reggiano y rúcula",
     "price": 14.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 152,
@@ -551,7 +651,8 @@
     "desc": "Rodaja de tomate, rúcula, queso de cabra y pimiento rojo.",
     "price": 12.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 1682,
@@ -559,7 +660,8 @@
     "desc": "Salmón ahumado y cebolla cruda",
     "price": 14.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -574,7 +676,8 @@
     "desc": "",
     "price": 6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 619,
@@ -582,7 +685,8 @@
     "desc": "",
     "price": 5.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 663,
@@ -590,7 +694,8 @@
     "desc": "",
     "price": 5.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 664,
@@ -598,7 +703,8 @@
     "desc": "",
     "price": 5.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 1678,
@@ -606,7 +712,8 @@
     "desc": "",
     "price": 5.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 1679,
@@ -614,7 +721,8 @@
     "desc": "",
     "price": 6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -629,7 +737,8 @@
     "desc": "",
     "price": 4,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 156,
@@ -637,7 +746,8 @@
     "desc": "",
     "price": 4.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 157,
@@ -645,7 +755,8 @@
     "desc": "",
     "price": 4.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 160,
@@ -653,7 +764,8 @@
     "desc": "",
     "price": 5.9,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 161,
@@ -661,7 +773,8 @@
     "desc": "",
     "price": 5.9,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 162,
@@ -669,7 +782,8 @@
     "desc": "",
     "price": 5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 163,
@@ -677,7 +791,8 @@
     "desc": "",
     "price": 5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 164,
@@ -685,7 +800,8 @@
     "desc": "",
     "price": 4.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 165,
@@ -693,7 +809,8 @@
     "desc": "",
     "price": 6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 168,
@@ -701,7 +818,8 @@
     "desc": "",
     "price": 5.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -716,7 +834,8 @@
     "desc": "",
     "price": 2.7,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 187,
@@ -724,7 +843,8 @@
     "desc": "",
     "price": 2.7,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 189,
@@ -732,7 +852,8 @@
     "desc": "",
     "price": 2.1,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 190,
@@ -740,7 +861,8 @@
     "desc": "",
     "price": 2.1,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 191,
@@ -748,7 +870,8 @@
     "desc": "",
     "price": 2.1,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 192,
@@ -756,7 +879,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 194,
@@ -764,7 +888,8 @@
     "desc": "",
     "price": 3.2,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 195,
@@ -772,7 +897,8 @@
     "desc": "",
     "price": 3.2,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 196,
@@ -780,7 +906,8 @@
     "desc": "",
     "price": 3.2,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 197,
@@ -788,7 +915,8 @@
     "desc": "",
     "price": 3.2,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 201,
@@ -796,7 +924,8 @@
     "desc": "",
     "price": 3.2,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 203,
@@ -804,7 +933,8 @@
     "desc": "",
     "price": 2.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 204,
@@ -812,7 +942,8 @@
     "desc": "",
     "price": 2.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 206,
@@ -820,7 +951,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 208,
@@ -828,7 +960,8 @@
     "desc": "",
     "price": 2.7,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 209,
@@ -836,7 +969,8 @@
     "desc": "",
     "price": 3.2,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 211,
@@ -844,7 +978,8 @@
     "desc": "",
     "price": 2.9,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 212,
@@ -852,7 +987,8 @@
     "desc": "",
     "price": 3.2,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -873,7 +1009,8 @@
     "desc": "",
     "price": 1.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 268,
@@ -881,7 +1018,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 566,
@@ -889,7 +1027,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 269,
@@ -897,7 +1036,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 270,
@@ -905,7 +1045,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 271,
@@ -913,7 +1054,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 272,
@@ -921,7 +1063,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 287,
@@ -929,7 +1072,8 @@
     "desc": "",
     "price": 2.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 292,
@@ -937,7 +1081,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 290,
@@ -945,7 +1090,8 @@
     "desc": "",
     "price": 4.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 293,
@@ -953,7 +1099,8 @@
     "desc": "",
     "price": 4.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 296,
@@ -961,7 +1108,8 @@
     "desc": "",
     "price": 3.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 641,
@@ -969,7 +1117,8 @@
     "desc": "",
     "price": 2.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 282,
@@ -977,7 +1126,8 @@
     "desc": "",
     "price": 7,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 283,
@@ -985,7 +1135,8 @@
     "desc": "",
     "price": 5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 299,
@@ -993,7 +1144,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 309,
@@ -1001,7 +1153,8 @@
     "desc": "",
     "price": 1.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 317,
@@ -1009,7 +1162,8 @@
     "desc": "",
     "price": 18,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 250,
@@ -1017,7 +1171,8 @@
     "desc": "",
     "price": 1.8,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 248,
@@ -1025,7 +1180,8 @@
     "desc": "",
     "price": 1.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 249,
@@ -1033,7 +1189,8 @@
     "desc": "",
     "price": 2,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 281,
@@ -1041,7 +1198,8 @@
     "desc": "",
     "price": 2.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 312,
@@ -1049,7 +1207,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 313,
@@ -1057,7 +1216,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 311,
@@ -1065,7 +1225,8 @@
     "desc": "",
     "price": 2.7,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 315,
@@ -1073,7 +1234,8 @@
     "desc": "",
     "price": 5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 273,
@@ -1081,7 +1243,8 @@
     "desc": "",
     "price": 2.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 319,
@@ -1089,7 +1252,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 321,
@@ -1097,7 +1261,8 @@
     "desc": "",
     "price": 3.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 322,
@@ -1105,7 +1270,8 @@
     "desc": "",
     "price": 5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 306,
@@ -1113,7 +1279,8 @@
     "desc": "",
     "price": 1.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 181,
@@ -1121,7 +1288,8 @@
     "desc": "",
     "price": 3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 182,
@@ -1129,7 +1297,8 @@
     "desc": "",
     "price": 5.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 314,
@@ -1137,7 +1306,8 @@
     "desc": "",
     "price": 2.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 308,
@@ -1145,7 +1315,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 305,
@@ -1153,7 +1324,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 288,
@@ -1161,7 +1333,8 @@
     "desc": "",
     "price": 2.3,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 666,
@@ -1169,7 +1342,8 @@
     "desc": "",
     "price": 4,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 670,
@@ -1177,7 +1351,8 @@
     "desc": "",
     "price": 7,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 676,
@@ -1185,7 +1360,8 @@
     "desc": "",
     "price": 1.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -1200,7 +1376,8 @@
     "desc": "",
     "price": 20,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 332,
@@ -1208,7 +1385,8 @@
     "desc": "",
     "price": 23,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 333,
@@ -1216,7 +1394,8 @@
     "desc": "",
     "price": 19,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 639,
@@ -1224,7 +1403,8 @@
     "desc": "",
     "price": 15,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 646,
@@ -1232,7 +1412,8 @@
     "desc": "",
     "price": 19.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -1247,7 +1428,8 @@
     "desc": "",
     "price": 20,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 335,
@@ -1255,7 +1437,8 @@
     "desc": "",
     "price": 17,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 640,
@@ -1263,7 +1446,8 @@
     "desc": "",
     "price": 17.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -1278,7 +1462,8 @@
     "desc": "",
     "price": 20,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 336,
@@ -1286,7 +1471,8 @@
     "desc": "",
     "price": 19,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 621,
@@ -1294,7 +1480,8 @@
     "desc": "",
     "price": 18,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 647,
@@ -1302,7 +1489,8 @@
     "desc": "",
     "price": 17,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -1317,7 +1505,8 @@
     "desc": "",
     "price": 23.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  },
@@ -1332,7 +1521,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 558,
@@ -1340,7 +1530,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 559,
@@ -1348,7 +1539,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 560,
@@ -1356,7 +1548,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 561,
@@ -1364,7 +1557,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 562,
@@ -1372,7 +1566,8 @@
     "desc": "",
     "price": 2.6,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 563,
@@ -1380,7 +1575,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    },
    {
     "id": 564,
@@ -1388,7 +1584,8 @@
     "desc": "",
     "price": 2.5,
     "img": false,
-    "allergens": []
+    "allergens": [],
+    "al": []
    }
   ]
  }

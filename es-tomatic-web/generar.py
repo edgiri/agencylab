@@ -42,22 +42,23 @@ def col(title,cats,thumb=None):
         th=f'<img class="th" src="img/{thumb}" alt="">' if thumb else ''
         lis.append(f'<li>{th}<div class="ci"><b>{html.escape(nice(it["name"]))}</b>{f"<span>{html.escape(d)}</span>" if d else ""}</div><em>{price(it["price"])}</em><button class="add" data-id="{it["id"]}" aria-label="Añadir al pedido">+</button></li>')
     return f'<div class="col"><h4 class="lbl">{title}</h4><ul>{"".join(lis)}</ul></div>'
-WHEEL=[79,78,76]; WHEEL_IMG={79:'menorquina',78:'tresquesos',76:'romana'}
+WHEEL=[79,78,76,85]; WHEEL_IMG={79:'menorquina',78:'tresquesos',76:'romana',85:'estomatic'}; SLOTS=8
 pizza_items={it['id']:it for c in carta for it in c['items']}
 wheel=[]
 for pid in WHEEL:
     it=pizza_items[pid]
     ings=[x.strip().rstrip('.') for x in re.split(r',| y ',desc(it['desc']))]
     ings=[i[0].upper()+i[1:] for i in ings if i]
-    wheel.append({'id':pid,'name':nice(it['name']),'price':price(it['price']),'p':it['price'],'ings':ings,'desc':desc(it['desc'])+'.','img':WHEEL_IMG[pid]})
+    wheel.append({'id':pid,'name':nice(it['name']),'price':price(it['price']),'p':it['price'],'ings':ings,'desc':desc(it['desc'])+'.','img':WHEEL_IMG[pid],'al':it.get('al',[])})
 DECO={'menorquina':[('deco-leaf',-0.46,-0.38,0.34,-20),('deco-sobra',0.42,0.36,0.26,10),('deco-cheese',-0.4,0.42,0.3,0)],
       'tresquesos':[('deco-cheese',0.44,-0.36,0.32,-10),('deco-leaf2',-0.48,0.3,0.32,30),('deco-leaf',0.4,0.44,0.26,-60)],
-      'romana':[('deco-tomato',-0.5,0.3,0.4,0),('deco-leaf',0.45,-0.42,0.3,15),('deco-leaf2',0.46,0.4,0.26,-80)]}
+      'romana':[('deco-tomato',-0.5,0.3,0.4,0),('deco-leaf',0.45,-0.42,0.3,15),('deco-leaf2',0.46,0.4,0.26,-80)],
+      'estomatic':[('deco-leaf2',-0.46,-0.36,0.3,-40),('deco-tomato',0.46,0.34,0.38,20),('deco-cheese',-0.42,0.42,0.28,10)]}
 def slot(k):
-    w=wheel[k%3]
+    w=wheel[k%len(wheel)]
     decos=''.join(f'<img class="dc" src="img/{d}.webp" alt="" style="--dx:{dx};--dy:{dy};--ds:{ds};--dr:{dr}deg">' for d,dx,dy,ds,dr in DECO[w['img']])
     return f'<div class="pz" data-k="{k}">{decos}<img class="pie" src="img/pz-{w["img"]}.webp" alt="{html.escape(w["name"])}" draggable="false"></div>'
-slots=''.join(slot(k) for k in range(6))
+slots=''.join(slot(k) for k in range(SLOTS))
 wheel_json=json.dumps(wheel,ensure_ascii=False)
 cols=col('Pizzas',['PIZZAS','PIZZAS ARTESANAS GOURMET'])+col('Hamburguesas y street food',['HAMBURGUESAS','SMASHED BURGERS','A BOCADOS'])+col('Para compartir y postres',['PARA COMPARTIR','PATATAS FRITAS','ENSALADAS','POSTRES ARTESANOS','CREPES DULCES'])
 cols2=col('Bebidas',['PRINCIPAL','LATAS'])+col('Vinos y cava',['VINO TINTO','VINO ROSADO','VINO BLANCO','CAVA'])+col('Helados La Menorquina',['HELADOS LA MENORQUINA'])
@@ -99,7 +100,8 @@ h1,h2,h3 {{ font-family:var(--sans); font-weight:800; letter-spacing:-.035em; li
 .links {{ margin-left:auto; display:flex; gap:30px; }} .links a {{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); opacity:.85; }} .links a:hover {{ opacity:1; }}
 .cta {{ display:flex; gap:12px; margin-left:8px; }}
 #cart-btn b {{ background:var(--red); color:#fff; border-radius:999px; min-width:20px; height:20px; display:inline-grid; place-items:center; font-size:11px; padding:0 6px; font-weight:700; }}
-@media (max-width:900px) {{ .links {{ display:none; }} .nav .wrap {{ height:66px; gap:12px; }} .brand small {{ display:none; }} .cta {{ margin-left:auto; }} .btn {{ padding:.75rem 1rem; font-size:11.5px; }} }}
+@media (max-width:900px) {{ .links {{ display:none; }} .nav .wrap {{ height:66px; gap:12px; }} .brand small {{ display:none; }} .cta {{ margin-left:auto; gap:8px; }} .btn {{ padding:.75rem 1rem; font-size:11.5px; }} }}
+@media (max-width:480px) {{ .brand b {{ font-size:13px; letter-spacing:.16em; }} .brand .mark {{ width:32px; height:32px; }} .brand .mark img {{ width:25px; height:25px; }} .cta .btn {{ padding:.6rem .75rem; font-size:10px; letter-spacing:.06em; }} }}
 /* Hero */
 .hero {{ position:relative; height:min(92vh,880px); overflow:hidden; background:var(--bg); }}
 .stage {{ position:absolute; inset:0; touch-action:pan-y; cursor:grab; user-select:none; }}
@@ -108,11 +110,11 @@ h1,h2,h3 {{ font-family:var(--sans); font-weight:800; letter-spacing:-.035em; li
 .board::after {{ content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 180px rgba(0,0,0,.65); }}
 .board.snap {{ transition:transform .9s cubic-bezier(.22,.8,.2,1); }}
 .ring {{ position:absolute; inset:2.2%; }}
-.ring text {{ font-family:var(--mono); font-size:30px; letter-spacing:.42em; fill:rgba(255,235,215,.36); text-transform:uppercase; }}
+.ring text {{ font-family:var(--mono); font-size:26px; letter-spacing:.42em; fill:rgba(255,240,220,.55); text-transform:uppercase; }}
 .pz {{ position:absolute; width:var(--pz); height:var(--pz); margin:calc(var(--pz) / -2) 0 0 calc(var(--pz) / -2); pointer-events:none; }}
 .pz .pie {{ position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 34px 36px rgba(0,0,0,.65)); }}
 .pz .dc {{ position:absolute; left:50%; top:50%; width:calc(var(--pz) * var(--ds)); transform:translate(calc(-50% + var(--dx) * var(--pz) * 1.0), calc(-50% + var(--dy) * var(--pz) * 1.0)) rotate(var(--dr)); }}
-.shade {{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(23,18,15,.98) 0%, rgba(23,18,15,.92) 26%, rgba(23,18,15,.45) 42%, rgba(23,18,15,0) 58%), linear-gradient(180deg, rgba(23,18,15,.9) 0%, rgba(23,18,15,0) 30%), linear-gradient(0deg, rgba(23,18,15,.85) 0%, rgba(23,18,15,0) 22%); }}
+.shade {{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(23,18,15,.98) 0%, rgba(23,18,15,.92) 26%, rgba(23,18,15,.45) 42%, rgba(23,18,15,0) 58%), linear-gradient(180deg, rgba(23,18,15,.55) 0%, rgba(23,18,15,0) 14%), linear-gradient(0deg, rgba(23,18,15,.85) 0%, rgba(23,18,15,0) 22%); }}
 .copy {{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); pointer-events:none; }}
 .copy .wrap > * {{ pointer-events:auto; }}
 .copy .inner {{ max-width:470px; transition:opacity .35s, transform .35s; }}
@@ -132,7 +134,7 @@ h1.name {{ font-size:clamp(46px,6.2vw,86px); margin-top:22px; max-width:9ch; }}
 .hint em {{ font-style:normal; width:30px; height:16px; border:1px solid var(--dim); border-radius:999px; position:relative; display:inline-block; }} .hint em::after {{ content:""; position:absolute; left:3px; top:3px; width:8px; height:8px; border-radius:50%; background:var(--red); animation:slide 1.6s ease-in-out infinite; }}
 @keyframes slide {{ 0%,100% {{ transform:translateX(0) }} 50% {{ transform:translateX(14px) }} }}
 @media (max-width:900px) {{
-  .hero {{ height:auto; min-height:0; }} .stage {{ position:relative; height:min(92vw,420px); }} .shade {{ background:linear-gradient(0deg, var(--bg) 0%, rgba(23,18,15,0) 30%); }}
+  .hero {{ height:auto; min-height:0; }} .stage {{ position:relative; height:min(92vw,420px); overflow:hidden; }} .shade {{ background:linear-gradient(0deg, var(--bg) 0%, rgba(23,18,15,0) 30%); }}
   .copy {{ position:relative; top:auto; transform:none; padding:8px 0 56px; }} .copy .inner {{ max-width:none; }} .lead {{ min-height:0; }} .vdots {{ display:none; }} .hint {{ bottom:18px; }}
 }}
 @media (prefers-reduced-motion:reduce) {{ .hint em::after {{ animation:none; }} .board.snap {{ transition:none; }} }}
@@ -183,6 +185,7 @@ section.sec {{ padding:110px 0; }}
 .drawer .d {{ color:#d9cfc4; margin:16px 0 0; font-size:16.5px; }}
 .drawer .lbl {{ margin-top:30px; }} .drawer .chips {{ margin-top:12px; }}
 .sizes {{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }}
+.fine {{ font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin:12px 0 0; line-height:1.6; }}
 .sizes button {{ text-align:left; background:#241c18; border:1px solid var(--line); border-radius:14px; padding:16px 18px; cursor:pointer; font-size:16.5px; font-weight:500; display:flex; justify-content:space-between; gap:8px; }}
 .sizes button.on {{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); }} .sizes button small {{ color:var(--muted); }}
 .drawer .btn-red {{ margin-top:34px; width:100%; padding:1.15rem; justify-content:center; }}
@@ -197,6 +200,12 @@ section.sec {{ padding:110px 0; }}
 .code {{ display:flex; gap:10px; margin-top:12px; }} .code input {{ flex:1; min-width:0; background:#241c18; border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:14px; font:700 22px var(--mono); letter-spacing:.35em; text-align:center; }}
 .sent {{ background:rgba(159,213,138,.1); border:1px solid rgba(159,213,138,.35); color:#cfe9c2; border-radius:16px; padding:16px 18px; font-size:14.5px; margin-top:16px; }}
 .toast {{ position:fixed; left:50%; bottom:max(26px, env(safe-area-inset-bottom,0px)); transform:translateX(-50%) translateY(16px); background:#2a211c; border:1px solid var(--line); color:var(--ink); padding:12px 18px; border-radius:999px; font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; opacity:0; transition:all .3s; z-index:90; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }} .toast.on {{ opacity:1; transform:translateX(-50%); }}
+/* QR */
+.qr {{ border-top:1px solid var(--line); }}
+.qr-grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:48px; }}
+.qr-grid b {{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; color:var(--red); display:block; }}
+.qr-grid p {{ color:var(--muted); font-size:17px; margin:12px 0 0; max-width:30ch; }}
+@media (max-width:900px) {{ .qr-grid {{ grid-template-columns:1fr; gap:24px; }} }}
 /* Footer */
 footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
 .foot {{ display:flex; flex-wrap:wrap; gap:20px 40px; align-items:center; justify-content:space-between; font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }}
@@ -254,6 +263,15 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
   </form>
 </div></section>
 
+<section class="sec qr"><div class="wrap">
+  <h4 class="lbl">En la mesa</h4><h2>Con un QR, sin descargar nada.</h2>
+  <div class="qr-grid">
+    <div><b>01</b><p>Escaneas el código de tu mesa y se abre esta misma carta.</p></div>
+    <div><b>02</b><p>Eliges, añades al pedido y lo envías. Entra directo en cocina.</p></div>
+    <div><b>03</b><p>Pagas en caja o al camarero, como siempre.</p></div>
+  </div>
+</div></section>
+
 <footer><div class="wrap foot"><span>Es Tomàtic · Pons Villalonga SL</span><span>C/ Mestre Garí, 4 · 07740 Es Mercadal</span><span><a href="https://www.instagram.com/estomatic/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/es.tomatic/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@estomatic" target="_blank" rel="noopener">TikTok</a></span><span>Grupo Gastronord · <a href="http://canamarga.com/" target="_blank" rel="noopener">Ca na Marga</a> · <a href="https://safondafornells.com" target="_blank" rel="noopener">Sa Fonda</a></span></div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -263,8 +281,8 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
   <h3 id="d-name"></h3>
   <p class="d" id="d-desc"></p>
   <h4 class="lbl">Ingredientes</h4><div class="chips" id="d-ings"></div>
-  <h4 class="lbl">Alérgenos</h4><div class="chips" id="d-al"></div>
-  <h4 class="lbl">Tamaño</h4><div class="sizes"><button class="on" data-s="0">Normal · 30 cm</button><button data-s="4">Familiar · 40 cm <small>+4 €</small></button></div>
+  <h4 class="lbl">Alérgenos</h4><div class="chips" id="d-al"></div><p class="fine">Declarados en la carta digital del restaurante. Pregunta en sala por el resto.</p>
+  <h4 class="lbl">Notas para cocina</h4><div class="sizes" id="d-notes"><button data-n="Masa integral">Masa integral</button><button data-n="Poco hecha">Poco hecha</button><button data-n="Cortada">Cortada en porciones</button><button data-n="Para llevar">Para llevar</button></div>
   <button class="btn btn-red" id="d-add"><span>Añadir al pedido</span><span>·</span><span id="d-total"></span></button>
 </aside>
 <aside class="drawer" id="cart" aria-label="Tu pedido">
@@ -285,14 +303,15 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
 <script>
 (function(){{
   var P={wheel_json}, CAT={catalog_json};
-  var n=P.length, SLOTS=6, cur=0, slot=0, theta=0, drag=null, snapTimer, G={{}};
+  var n=P.length, SLOTS={SLOTS}, cur=0, slot=0, theta=0, drag=null, snapTimer, G={{}};
   var stage=document.getElementById('stage'), board=document.getElementById('board'), pzs=board.querySelectorAll('.pz'), copy=document.getElementById('copy');
   function layout(){{
     var S=stage.clientWidth, H=stage.clientHeight, mobile=window.innerWidth<=900;
     var pz, Rp, cx, cy, active;
-    if(mobile){{ pz=Math.min(S*0.72,320); Rp=S*0.62; cx=S/2; cy=pz*0.55+Rp; active=-90; }}
-    else {{ pz=Math.min(H*0.6,520); Rp=H*0.77; cx=S*0.74; cy=H*1.34; active=-103; }}
-    var Rb=Rp+pz*0.5+pz*0.22;
+    if(mobile){{ pz=Math.min(S*0.7,320); Rp=pz*1.42; active=-90; }}
+    else {{ pz=Math.min(H*0.52,480); Rp=pz*1.3; active=-112; }}
+    var Rb=Rp+pz*0.62, ar=active*Math.PI/180;
+    if(mobile){{ cx=S/2; cy=8+Rb; }} else {{ cy=H*0.07+Rb; cx=S*0.60-Rp*Math.cos(ar); }}
     G={{pz:pz,Rp:Rp,Rb:Rb,cx:cx,cy:cy,active:active}};
     board.style.width=board.style.height=(2*Rb)+'px'; board.style.left=(cx-Rb)+'px'; board.style.top=(cy-Rb)+'px'; board.style.setProperty('--pz',pz+'px');
     pzs.forEach(function(el,k){{ var a=k*360/SLOTS*Math.PI/180; el.style.left=(Rb+Rp*Math.cos(a))+'px'; el.style.top=(Rb+Rp*Math.sin(a))+'px'; }});
@@ -319,24 +338,24 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
   stage.addEventListener('wheel',function(e){{ if(Math.abs(e.deltaY)<2) return; e.preventDefault(); board.classList.remove('snap'); theta+=e.deltaY*0.1; apply(false); setCur(nearestSlot()%n); clearTimeout(snapTimer); snapTimer=setTimeout(function(){{ snapTo(nearestSlot()); }},160); }},{{passive:false}});
   window.addEventListener('resize',layout); layout(); renderCopy();
 
-  var cart={{}}, detail=document.getElementById('detail'), cartEl=document.getElementById('cart'), scrim=document.getElementById('scrim'), dItem=null, dSize=0;
+  var cart={{}}, detail=document.getElementById('detail'), cartEl=document.getElementById('cart'), scrim=document.getElementById('scrim'), dItem=null, dNotes=[];
   function money(x){{ return x.toFixed(2).replace('.',',')+' €'; }}
   function toast(t){{ var el=document.getElementById('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(function(){{ el.classList.remove('on'); }},2200); }}
   function openD(el){{ el.classList.add('open'); scrim.classList.add('on'); }}
   function closeAll(){{ detail.classList.remove('open'); cartEl.classList.remove('open'); scrim.classList.remove('on'); }}
   scrim.onclick=closeAll; document.getElementById('d-close').onclick=closeAll; document.getElementById('c-close').onclick=closeAll;
-  function dTotal(){{ document.getElementById('d-total').textContent=money(dItem.p+dSize); }}
+  function dTotal(){{ document.getElementById('d-total').textContent=money(dItem.p); }}
   function showDetail(p){{
-    dItem=p; dSize=0; document.querySelectorAll('.sizes button').forEach(function(b,i){{ b.classList.toggle('on',i===0); }});
+    dItem=p; dNotes=[]; document.querySelectorAll('#d-notes button').forEach(function(b){{ b.classList.remove('on'); }});
     document.getElementById('d-idx').textContent='0'+(cur+1)+' / 0'+n; document.getElementById('d-name').textContent=p.name; document.getElementById('d-desc').textContent='Base de tomate, mozzarella y orégano. '+p.desc;
     var i=document.getElementById('d-ings'); i.innerHTML=''; ['Tomate','Mozzarella'].concat(p.ings,['Orégano']).forEach(function(t){{ var s=document.createElement('span'); s.textContent=t; i.appendChild(s); }});
-    var a=document.getElementById('d-al'); a.innerHTML=''; ['Gluten','Lácteos'].forEach(function(t){{ var s=document.createElement('span'); s.className='al'; s.textContent=t; a.appendChild(s); }});
+    var a=document.getElementById('d-al'); a.innerHTML=''; (p.al.length?p.al:['Sin alérgenos declarados']).forEach(function(t){{ var s=document.createElement('span'); s.className=p.al.length?'al':''; s.textContent=t; a.appendChild(s); }});
     dTotal(); openD(detail);
   }}
-  document.querySelectorAll('.sizes button').forEach(function(b){{ b.onclick=function(){{ dSize=Number(b.dataset.s); document.querySelectorAll('.sizes button').forEach(function(x){{ x.classList.toggle('on',x===b); }}); dTotal(); }}; }});
+  document.querySelectorAll('#d-notes button').forEach(function(b){{ b.onclick=function(){{ var i=dNotes.indexOf(b.dataset.n); if(i<0) dNotes.push(b.dataset.n); else dNotes.splice(i,1); b.classList.toggle('on',i<0); }}; }});
   document.getElementById('h-open').onclick=function(){{ showDetail(P[cur]); }};
   function addToCart(id,name,p,q,label){{ var key=id+(label||''); var c=cart[key]||{{n:name,p:p,q:0,l:label||''}}; c.q+=q; cart[key]=c; renderCart(); toast((name+(label?' '+label:'')+' añadida al pedido').toUpperCase()); }}
-  document.getElementById('d-add').onclick=function(){{ addToCart(dItem.id,dItem.name,dItem.p+dSize,1,dSize?'familiar':''); closeAll(); }};
+  document.getElementById('d-add').onclick=function(){{ addToCart(dItem.id,dItem.name,dItem.p,1,dNotes.join(', ').toLowerCase()); closeAll(); }};
   document.querySelectorAll('.add').forEach(function(b){{ b.addEventListener('click',function(){{ var it=CAT[b.dataset.id]; if(it) addToCart(b.dataset.id,it.n,it.p,1); }}); }});
   function renderCart(){{
     var list=document.getElementById('c-list'), total=0, count=0; list.innerHTML='';
