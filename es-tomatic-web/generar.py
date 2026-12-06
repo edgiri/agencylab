@@ -34,15 +34,6 @@ def items_of(cats):
         for it in c['items']:
             if keep(it): out.append(it)
     return out
-def col(title,cats,thumb=None):
-    lis=[]
-    for it in items_of(cats):
-        catalog[it['id']]={'n':nice(it['name'],True),'p':it['price'] or 0}
-        d=desc(it['desc'])
-        tf=thumb and os.path.exists(f'img/th/{it["id"]}.webp')
-        th=f'<img class="th" src="img/th/{it["id"]}.webp" alt="" loading="lazy">' if tf else ('<span class="th"></span>' if thumb else '')
-        lis.append(f'<li>{th}<div class="ci"><b>{html.escape(nice(it["name"]))}</b>{f"<span>{html.escape(d)}</span>" if d else ""}</div><em>{price(it["price"])}</em><button class="add" data-id="{it["id"]}" aria-label="Añadir al pedido">+</button></li>')
-    return f'<div class="col"><h4 class="lbl">{title}</h4><ul>{"".join(lis)}</ul></div>'
 # Pizzas de la rueda (fotos Higgsfield, recortadas). La de la casa va primero.
 WHEEL=[85,79,78,76]; WHEEL_IMG={85:'estomatic',79:'menorquina',78:'tresquesos',76:'romana'}
 SLOTS=8
@@ -67,8 +58,28 @@ def slot(k):
     return f'<div class="pz" data-k="{k}">{under}<img class="pie" src="img/pz-{w["img"]}.webp" alt="{html.escape(w["name"])}" draggable="false">{over}</div>'
 slots=''.join(slot(k) for k in range(SLOTS))
 wheel_json=json.dumps(wheel,ensure_ascii=False)
-cols=col('Pizzas',['PIZZAS','PIZZAS ARTESANAS GOURMET'],thumb=True)+col('Hamburguesas y street food',['HAMBURGUESAS','SMASHED BURGERS','A BOCADOS'])+col('Para compartir y postres',['PARA COMPARTIR','PATATAS FRITAS','ENSALADAS','POSTRES ARTESANOS','CREPES DULCES'])
-cols2=col('Bebidas',['PRINCIPAL','LATAS'])+col('Vinos y cava',['VINO TINTO','VINO ROSADO','VINO BLANCO','CAVA'])+col('Helados La Menorquina',['HELADOS LA MENORQUINA'])
+# Carta en desplegables: (id, título, categorías del TPV, foto, miniaturas por plato, abierta)
+GROUPS=[('pizzas','Pizzas clásicas',['PIZZAS'],'th/79.webp',True,True),
+        ('gourmet','Pizzas gourmet',['PIZZAS ARTESANAS GOURMET'],'th/85.webp',True,False),
+        ('burgers','Burgers',['HAMBURGUESAS','SMASHED BURGERS'],'cat/burgers.webp',False,False),
+        ('picar','Para picar',['PARA COMPARTIR','PATATAS FRITAS','A BOCADOS'],'cat/picar.webp',False,False),
+        ('ensaladas','Ensaladas',['ENSALADAS'],'cat/ensaladas.webp',False,False),
+        ('postres','Postres y crepes',['POSTRES ARTESANOS','CREPES DULCES'],'cat/postres.webp',False,False),
+        ('helados','Helados',['HELADOS LA MENORQUINA'],'cat/helados.webp',False,False),
+        ('bebidas','Bebidas',['PRINCIPAL','LATAS'],'cat/bebidas.webp',False,False),
+        ('vinos','Vinos y cava',['VINO TINTO','VINO ROSADO','VINO BLANCO','CAVA'],'cat/vinos.webp',False,False)]
+def group(gid,title,cats,photo,thumbs,opened):
+    its=items_of(cats); lo=min((i['price'] for i in its if i['price']),default=None)
+    lis=[]
+    for it in its:
+        catalog[it['id']]={'n':nice(it['name'],True),'p':it['price'] or 0}
+        d=desc(it['desc'])
+        th=f'<img class="th" src="img/th/{it["id"]}.webp" alt="" loading="lazy">' if thumbs and os.path.exists(f'img/th/{it["id"]}.webp') else ''
+        lis.append(f'<li>{th}<div class="ci"><b>{html.escape(nice(it["name"]))}</b>{f"<span>{html.escape(d)}</span>" if d else ""}</div><em>{price(it["price"])}</em><button class="add" data-id="{it["id"]}" aria-label="Añadir {html.escape(nice(it["name"]))} al pedido">+</button></li>')
+    meta=f'{len(its)} platos'+(f' · desde {price(lo)}'.replace(' €','\u00a0€') if lo else '')
+    return f'<details class="cat" id="c-{gid}"{" open" if opened else ""}><summary><img src="img/{photo}" alt="" loading="lazy"><span class="ct"><b>{title}</b><small>{meta}</small></span><i aria-hidden="true"></i></summary><ul class="items{" with-th" if thumbs else ""}">{"".join(lis)}</ul></details>'
+cats_html=''.join(group(*g) for g in GROUPS)
+chips_html=''.join(f'<a href="#c-{g[0]}" data-cat="c-{g[0]}"><img src="img/{g[3]}" alt="">{g[1]}</a>' for g in GROUPS)
 catalog_json=json.dumps(catalog,ensure_ascii=False)
 ring_text='ES TOMÀTIC · ES MERCADAL · PIZZA ARTESANA · STREET FOOD · MENORCA · '*3
 
@@ -148,28 +159,42 @@ h1.name {{ font-size:clamp(46px,6.2vw,86px); margin-top:22px; max-width:9ch; }}
 }}
 @media (prefers-reduced-motion:reduce) {{ .hint em::after {{ animation:none; }} .board.snap {{ transition:none; }} }}
 /* Secciones */
-section.sec {{ padding:110px 0; }}
+section.sec {{ padding:84px 0; }} @media (max-width:900px) {{ section.sec {{ padding:56px 0; }} }}
 .head h2, h2.hd {{ font-size:clamp(40px,5.4vw,76px); margin-top:14px; }}
 /* Horno */
 .horno {{ background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }}
 .horno .wrap {{ display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center; }}
 .horno p {{ color:var(--muted); font-size:17px; max-width:46ch; margin:22px 0 0; }}
 .stats {{ display:flex; gap:56px; margin-top:42px; padding-top:28px; border-top:1px solid var(--line); flex-wrap:wrap; }} .stats b {{ font-size:44px; font-weight:800; letter-spacing:-.04em; display:block; line-height:1; }} .stats span {{ font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); display:block; margin-top:8px; }}
-.ember {{ position:relative; aspect-ratio:1; width:min(100%,420px); margin:0 auto; border-radius:50%; background:radial-gradient(circle at 50% 50%, #ffd29a 0%, #ff8a3d 14%, #e24a1e 36%, #7a1e0c 58%, rgba(60,14,6,.35) 72%, transparent 80%); filter:blur(.3px); display:grid; place-items:center; }}
+.ember {{ position:relative; aspect-ratio:1; width:min(100%,340px); margin:0 auto; border-radius:50%; background:radial-gradient(circle at 50% 50%, #ffd29a 0%, #ff8a3d 14%, #e24a1e 36%, #7a1e0c 58%, rgba(60,14,6,.35) 72%, transparent 80%); filter:blur(.3px); display:grid; place-items:center; }}
 .ember::before {{ content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 50%, rgba(255,160,80,.35), transparent 60%); animation:glow 3s ease-in-out infinite; }}
 @keyframes glow {{ 0%,100% {{ opacity:.6 }} 50% {{ opacity:1 }} }}
 .ember span {{ position:relative; font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.6); }}
-@media (max-width:900px) {{ .horno .wrap {{ grid-template-columns:1fr; }} .ember {{ width:min(70vw,320px); }} }}
+@media (max-width:900px) {{ .horno .wrap {{ grid-template-columns:1fr; }} .ember {{ display:none; }} }}
 /* Carta */
-.cols {{ display:grid; grid-template-columns:repeat(3,1fr); gap:56px; margin-top:56px; }}
-.cols + .cols {{ margin-top:48px; padding-top:48px; border-top:1px solid var(--line); }}
-.col ul {{ list-style:none; margin:28px 0 0; padding:0; }}
-.col li {{ display:flex; align-items:center; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); min-width:0; }}
-.col .th {{ width:62px; height:62px; border-radius:50%; object-fit:cover; flex:0 0 62px; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)); }} span.th {{ border:1px solid var(--line); }}
-.col .ci {{ flex:1; min-width:0; }} .col .ci b {{ display:block; font-size:19px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }} .col .ci span {{ display:block; color:var(--muted); font-size:14px; margin-top:4px; }}
-.col em {{ font-style:normal; font-weight:800; font-size:17px; letter-spacing:-.02em; white-space:nowrap; }}
-.add {{ width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:transparent; cursor:pointer; font-size:18px; line-height:1; color:var(--ink); flex:0 0 30px; }} .add:hover {{ background:var(--red); border-color:var(--red); }}
-@media (max-width:1000px) {{ .cols {{ grid-template-columns:1fr; gap:36px; }} }}
+.chipbar {{ display:flex; gap:10px; overflow-x:auto; margin:34px 0 0; padding:4px 0 10px; scrollbar-width:none; }} .chipbar::-webkit-scrollbar {{ display:none; }}
+.chipbar a {{ flex:none; display:flex; align-items:center; gap:10px; padding:6px 16px 6px 6px; border:1px solid var(--line); border-radius:999px; font-weight:600; font-size:15px; background:rgba(255,235,215,.03); transition:border-color .2s, background .2s; }}
+.chipbar a:hover, .chipbar a.on {{ border-color:var(--red); background:rgba(232,72,47,.1); }}
+.chipbar img {{ width:34px; height:34px; border-radius:50%; object-fit:cover; }}
+.cats {{ margin-top:22px; border-top:1px solid var(--line); }}
+.cat {{ border-bottom:1px solid var(--line); }}
+.cat summary {{ list-style:none; display:flex; align-items:center; gap:20px; padding:18px 4px; cursor:pointer; }} .cat summary::-webkit-details-marker {{ display:none; }}
+.cat summary:hover b {{ color:#fff; }} .cat summary:focus-visible {{ outline:2px solid var(--red); outline-offset:2px; border-radius:12px; }}
+.cat summary img {{ width:72px; height:72px; border-radius:50%; object-fit:cover; flex:none; box-shadow:0 10px 24px rgba(0,0,0,.5); }}
+.cat .ct {{ flex:1; min-width:0; }} .cat .ct b {{ display:block; font-size:clamp(22px,2.4vw,30px); font-weight:800; letter-spacing:-.03em; line-height:1.1; }}
+.cat .ct small {{ display:block; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:6px; }}
+.cat summary i {{ width:44px; height:44px; flex:none; border-radius:50%; border:1px solid var(--line); position:relative; transition:transform .3s, background .2s; }}
+.cat summary i::before, .cat summary i::after {{ content:""; position:absolute; left:50%; top:50%; width:14px; height:1.5px; background:var(--ink); transform:translate(-50%,-50%); }}
+.cat summary i::after {{ transform:translate(-50%,-50%) rotate(90deg); transition:transform .3s; }}
+.cat[open] summary i {{ background:var(--red); border-color:var(--red); }} .cat[open] summary i::after {{ transform:translate(-50%,-50%) rotate(0deg); }}
+.items {{ list-style:none; margin:0; padding:0 0 24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:48px; }}
+.items li {{ display:flex; align-items:center; gap:14px; padding:14px 0; border-top:1px solid var(--line); min-width:0; }}
+.items .th {{ width:54px; height:54px; border-radius:50%; object-fit:cover; flex:0 0 54px; }}
+.items .ci {{ flex:1; min-width:0; }} .items .ci b {{ display:block; font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.2; }}
+.items .ci span {{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:var(--muted); font-size:14px; margin-top:3px; line-height:1.4; }}
+.items em {{ font-style:normal; font-weight:800; font-size:16px; white-space:nowrap; }}
+.add {{ width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:transparent; cursor:pointer; font-size:20px; line-height:1; color:var(--ink); flex:0 0 44px; }} .add:hover {{ background:var(--red); border-color:var(--red); }}
+@media (max-width:800px) {{ .cat .ct small {{ letter-spacing:.06em; font-size:10.5px; }} .items {{ grid-template-columns:minmax(0,1fr); }} .cat summary {{ gap:14px; padding:14px 0; }} .cat summary img {{ width:56px; height:56px; }} }}
 .note {{ font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-top:36px; }}
 /* Reservas */
 .res {{ background:var(--bg2); border-top:1px solid var(--line); }}
@@ -255,8 +280,8 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
 
 <section class="sec" id="carta"><div class="wrap">
   <div class="head"><h4 class="lbl">La carta</h4><h2>Todo lo que sale del horno</h2></div>
-  <div class="cols">{cols}</div>
-  <div class="cols">{cols2}</div>
+  <nav class="chipbar" aria-label="Categorías">{chips_html}</nav>
+  <div class="cats">{cats_html}</div>
   <p class="note">Precios de la carta digital del restaurante · IVA incluido · Pregunta por alérgenos; hay opciones sin gluten</p>
 </div></section>
 
@@ -378,6 +403,8 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
   document.getElementById('c-mesa').onclick=function(){{ document.getElementById('c-codebox').hidden=false; document.getElementById('c-code').focus(); }};
   document.getElementById('c-send').onclick=function(){{ var code=document.getElementById('c-code').value.trim(); if(code.length!==4){{ toast('EL CÓDIGO TIENE 4 DÍGITOS'); return; }} var box=document.getElementById('c-sent'); box.hidden=false; box.innerHTML='<b>Pedido enviado a la mesa '+code+'.</b><br>En cocina ya lo tienen. (Vista previa: en la web real conecta con el sistema de sala y cocina.)'; document.getElementById('c-codebox').hidden=true; cart={{}}; renderCart(); }};
   renderCart();
+  if(window.innerWidth<=800) document.querySelectorAll('.cat[open]').forEach(function(d){{ d.open=false; }});
+  document.querySelectorAll('.chipbar a').forEach(function(a){{ a.addEventListener('click',function(e){{ var d=document.getElementById(a.dataset.cat); if(!d) return; e.preventDefault(); d.open=true; d.scrollIntoView({{behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}}); }}); }});
   document.getElementById('res-form').addEventListener('submit',function(e){{ e.preventDefault(); var ok=document.getElementById('r-ok'); ok.style.display='block'; ok.textContent='Solicitud anotada: '+document.getElementById('r-pers').value+' personas, '+document.getElementById('r-dia').value+' a las '+document.getElementById('r-hora').value+'. Te confirmamos por teléfono.'; }});
 }})();
 </script>
