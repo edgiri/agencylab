@@ -1,4 +1,4 @@
-import json,re,html
+import json,re,html,os
 carta=json.load(open('datos/carta.json',encoding='utf8'))
 SMALL={'de','y','con','a','la','el','en','del','al','i'}
 FIX={'Hamb.':'Hamburguesa','200gr':'200 g','D.o.':'D.O.','Mahón-menorca':'Mahón-Menorca','Mahon':'Mahón','Chédar':'cheddar','Cesar':'César','Tiramisu':'Tiramisú','Azucar':'Azúcar','Limon':'Limón','Salmon':'Salmón','Jamon':'Jamón','Roicher':'Rocher','Mallorquin':'Mallorquín','Cocacola':'Coca-Cola','Coca-cola':'Coca-Cola','Tonica':'Tónica','Cafe':'Café','Es Tomatic':'Es Tomàtic','G.':'Granizado de','Cza':'Crianza','Honey Comb':'Honeycomb','Bombon':'Bombón','Pizza ':''}
@@ -18,7 +18,7 @@ def desc(d):
     d=d.strip()
     if not d: return ''
     d=d[0].upper()+d[1:]
-    d=d.replace('undiades','unidades').replace('PIzza','Pizza')
+    d=d.replace('undiades','unidades').replace('Mahón- Menorca','Mahón-Menorca').replace('Mahón Menorca','Mahón-Menorca').replace('can Lao','Can Lao').replace('PIzza','Pizza')
     if d.lower().startswith('copia de '): d=d[9:]
     return d.rstrip('.')
 def price(p): return '' if p is None else f"{p:.2f}".replace('.',',')+' €'
@@ -39,33 +39,41 @@ def col(title,cats,thumb=None):
     for it in items_of(cats):
         catalog[it['id']]={'n':nice(it['name'],True),'p':it['price'] or 0}
         d=desc(it['desc'])
-        th=f'<img class="th" src="img/{thumb}" alt="">' if thumb else ''
+        tf=thumb and os.path.exists(f'img/th/{it["id"]}.webp')
+        th=f'<img class="th" src="img/th/{it["id"]}.webp" alt="" loading="lazy">' if tf else ('<span class="th"></span>' if thumb else '')
         lis.append(f'<li>{th}<div class="ci"><b>{html.escape(nice(it["name"]))}</b>{f"<span>{html.escape(d)}</span>" if d else ""}</div><em>{price(it["price"])}</em><button class="add" data-id="{it["id"]}" aria-label="Añadir al pedido">+</button></li>')
     return f'<div class="col"><h4 class="lbl">{title}</h4><ul>{"".join(lis)}</ul></div>'
-WHEEL=[79,78,76,85]; WHEEL_IMG={79:'menorquina',78:'tresquesos',76:'romana',85:'estomatic'}; SLOTS=8
+# Pizzas de la rueda (fotos Higgsfield, recortadas). La de la casa va primero.
+WHEEL=[85,79,78,76]; WHEEL_IMG={85:'estomatic',79:'menorquina',78:'tresquesos',76:'romana'}
+SLOTS=8
 pizza_items={it['id']:it for c in carta for it in c['items']}
 wheel=[]
 for pid in WHEEL:
     it=pizza_items[pid]
     ings=[x.strip().rstrip('.') for x in re.split(r',| y ',desc(it['desc']))]
     ings=[i[0].upper()+i[1:] for i in ings if i]
-    wheel.append({'id':pid,'name':nice(it['name']),'price':price(it['price']),'p':it['price'],'ings':ings,'desc':desc(it['desc'])+'.','img':WHEEL_IMG[pid],'al':it.get('al',[])})
-DECO={'menorquina':[('deco-leaf',-0.46,-0.38,0.34,-20),('deco-sobra',0.42,0.36,0.26,10),('deco-cheese',-0.4,0.42,0.3,0)],
-      'tresquesos':[('deco-cheese',0.44,-0.36,0.32,-10),('deco-leaf2',-0.48,0.3,0.32,30),('deco-leaf',0.4,0.44,0.26,-60)],
-      'romana':[('deco-tomato',-0.5,0.3,0.4,0),('deco-leaf',0.45,-0.42,0.3,15),('deco-leaf2',0.46,0.4,0.26,-80)],
-      'estomatic':[('deco-leaf2',-0.46,-0.36,0.3,-40),('deco-tomato',0.46,0.34,0.38,20),('deco-cheese',-0.42,0.42,0.28,10)]}
+    ings=[re.sub(r'^Pizza artesana de ','',i) for i in ings]; ings=[i[0].upper()+i[1:] for i in ings]
+    wheel.append({'id':pid,'name':nice(it['name']),'price':price(it['price']),'p':it['price'],'ings':ings,'desc':desc(it['desc'])+'.','img':WHEEL_IMG[pid],'al':it.get('allergens') or []})
+# Ingredientes sueltos alrededor de cada pizza: (imagen, dx, dy, escala, giro, encima)
+# dx/dy en fracciones del diámetro, en pantalla cuando la pizza está activa (cada .pz se contrarrota).
+DECO={'estomatic':[('tomates',-0.6,-0.16,0.36,-10,0),('leaf-4',0.46,-0.44,0.3,30,1),('leaf-1',-0.36,0.5,0.24,-120,1),('seco-a',0.52,0.36,0.18,-30,0),('parm-a',0.12,0.6,0.16,10,0)],
+      'menorquina':[('leaf-1',0.44,-0.46,0.3,20,1),('tomates',-0.62,-0.1,0.36,0,0),('ajo-a',0.5,0.42,0.12,20,0),('leaf-3',-0.4,0.48,0.24,70,1)],
+      'tresquesos':[('parm-c',0.52,-0.36,0.22,-10,0),('leaf-2',-0.5,-0.36,0.26,-30,1),('parm-a',-0.5,0.4,0.16,40,0),('leaf-6',0.44,0.48,0.26,-40,1)],
+      'romana':[('tomates',-0.62,-0.12,0.38,10,0),('leaf-3',0.48,-0.44,0.28,15,1),('ajo-a',0.52,0.38,0.12,-40,0),('leaf-5',-0.34,0.52,0.22,-80,1)]}
 def slot(k):
     w=wheel[k%len(wheel)]
-    decos=''.join(f'<img class="dc" src="img/{d}.webp" alt="" style="--dx:{dx};--dy:{dy};--ds:{ds};--dr:{dr}deg">' for d,dx,dy,ds,dr in DECO[w['img']])
-    return f'<div class="pz" data-k="{k}">{decos}<img class="pie" src="img/pz-{w["img"]}.webp" alt="{html.escape(w["name"])}" draggable="false"></div>'
+    def dc(d,dx,dy,ds,dr,top): return f'<img class="dc{" top" if top else ""}" src="img/{d}.webp" alt="" style="--dx:{dx};--dy:{dy};--ds:{ds};--dr:{dr}deg">'
+    under=''.join(dc(*d) for d in DECO[w['img']] if not d[5]); over=''.join(dc(*d) for d in DECO[w['img']] if d[5])
+    return f'<div class="pz" data-k="{k}">{under}<img class="pie" src="img/pz-{w["img"]}.webp" alt="{html.escape(w["name"])}" draggable="false">{over}</div>'
 slots=''.join(slot(k) for k in range(SLOTS))
 wheel_json=json.dumps(wheel,ensure_ascii=False)
-cols=col('Pizzas',['PIZZAS','PIZZAS ARTESANAS GOURMET'])+col('Hamburguesas y street food',['HAMBURGUESAS','SMASHED BURGERS','A BOCADOS'])+col('Para compartir y postres',['PARA COMPARTIR','PATATAS FRITAS','ENSALADAS','POSTRES ARTESANOS','CREPES DULCES'])
+cols=col('Pizzas',['PIZZAS','PIZZAS ARTESANAS GOURMET'],thumb=True)+col('Hamburguesas y street food',['HAMBURGUESAS','SMASHED BURGERS','A BOCADOS'])+col('Para compartir y postres',['PARA COMPARTIR','PATATAS FRITAS','ENSALADAS','POSTRES ARTESANOS','CREPES DULCES'])
 cols2=col('Bebidas',['PRINCIPAL','LATAS'])+col('Vinos y cava',['VINO TINTO','VINO ROSADO','VINO BLANCO','CAVA'])+col('Helados La Menorquina',['HELADOS LA MENORQUINA'])
 catalog_json=json.dumps(catalog,ensure_ascii=False)
 ring_text='ES TOMÀTIC · ES MERCADAL · PIZZA ARTESANA · STREET FOOD · MENORCA · '*3
 
-page=f'''<meta charset="utf-8">
+page=f'''<!DOCTYPE html>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Es Tomàtic</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -100,21 +108,22 @@ h1,h2,h3 {{ font-family:var(--sans); font-weight:800; letter-spacing:-.035em; li
 .links {{ margin-left:auto; display:flex; gap:30px; }} .links a {{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); opacity:.85; }} .links a:hover {{ opacity:1; }}
 .cta {{ display:flex; gap:12px; margin-left:8px; }}
 #cart-btn b {{ background:var(--red); color:#fff; border-radius:999px; min-width:20px; height:20px; display:inline-grid; place-items:center; font-size:11px; padding:0 6px; font-weight:700; }}
-@media (max-width:900px) {{ .links {{ display:none; }} .nav .wrap {{ height:66px; gap:12px; }} .brand small {{ display:none; }} .cta {{ margin-left:auto; gap:8px; }} .btn {{ padding:.75rem 1rem; font-size:11.5px; }} }}
-@media (max-width:480px) {{ .brand b {{ font-size:13px; letter-spacing:.16em; }} .brand .mark {{ width:32px; height:32px; }} .brand .mark img {{ width:25px; height:25px; }} .cta .btn {{ padding:.6rem .75rem; font-size:10px; letter-spacing:.06em; }} }}
+@media (max-width:900px) {{ .links {{ display:none; }} .nav .wrap {{ height:66px; gap:12px; }} .brand small {{ display:none; }} .cta {{ margin-left:auto; }} .btn {{ padding:.75rem 1rem; font-size:11.5px; }} }}
+@media (max-width:520px) {{ .nav .wrap {{ gap:8px; padding-left:16px; padding-right:16px; }} .brand {{ gap:9px; }} .brand .mark {{ width:32px; height:32px; }} .brand .mark img {{ width:25px; height:25px; }} .brand b {{ font-size:13px; letter-spacing:.14em; white-space:nowrap; }} .cta {{ gap:6px; margin-left:auto; }} .cta .btn {{ padding:.62rem .78rem; font-size:10.5px; letter-spacing:.06em; }} #cart-btn b {{ min-width:18px; height:18px; font-size:10px; }} }}
 /* Hero */
 .hero {{ position:relative; height:min(92vh,880px); overflow:hidden; background:var(--bg); }}
 .stage {{ position:absolute; inset:0; touch-action:pan-y; cursor:grab; user-select:none; }}
 .stage:active {{ cursor:grabbing; }}
-.board {{ position:absolute; border-radius:50%; will-change:transform; background:url("img/board.webp") center/cover no-repeat; box-shadow:0 0 0 14px #2a1a0f, 0 0 0 16px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,220,180,.15), 0 60px 160px -30px rgba(0,0,0,.95); }}
-.board::after {{ content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 180px rgba(0,0,0,.65); }}
+.board {{ position:absolute; border-radius:50%; will-change:transform; background:url("img/board.webp") center/cover no-repeat; box-shadow:0 60px 160px -30px rgba(0,0,0,.95); }}
+.board::after {{ content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 160px rgba(0,0,0,.45); }}
 .board.snap {{ transition:transform .9s cubic-bezier(.22,.8,.2,1); }}
-.ring {{ position:absolute; inset:2.2%; }}
-.ring text {{ font-family:var(--mono); font-size:26px; letter-spacing:.42em; fill:rgba(255,240,220,.55); text-transform:uppercase; }}
+.ring {{ position:absolute; inset:1.2%; }}
+.ring text {{ font-family:var(--mono); font-size:30px; letter-spacing:.42em; fill:rgba(255,235,215,.36); text-transform:uppercase; }}
 .pz {{ position:absolute; width:var(--pz); height:var(--pz); margin:calc(var(--pz) / -2) 0 0 calc(var(--pz) / -2); pointer-events:none; }}
 .pz .pie {{ position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 34px 36px rgba(0,0,0,.65)); }}
+.pz .dc {{ filter:drop-shadow(0 14px 14px rgba(0,0,0,.5)); }} .pz .dc.top {{ filter:drop-shadow(0 10px 10px rgba(0,0,0,.45)); }}
 .pz .dc {{ position:absolute; left:50%; top:50%; width:calc(var(--pz) * var(--ds)); transform:translate(calc(-50% + var(--dx) * var(--pz) * 1.0), calc(-50% + var(--dy) * var(--pz) * 1.0)) rotate(var(--dr)); }}
-.shade {{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(23,18,15,.98) 0%, rgba(23,18,15,.92) 26%, rgba(23,18,15,.45) 42%, rgba(23,18,15,0) 58%), linear-gradient(180deg, rgba(23,18,15,.55) 0%, rgba(23,18,15,0) 14%), linear-gradient(0deg, rgba(23,18,15,.85) 0%, rgba(23,18,15,0) 22%); }}
+.shade {{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(23,18,15,.98) 0%, rgba(23,18,15,.92) 26%, rgba(23,18,15,.45) 42%, rgba(23,18,15,0) 58%), linear-gradient(180deg, rgba(23,18,15,.9) 0%, rgba(23,18,15,0) 30%), linear-gradient(0deg, rgba(23,18,15,.85) 0%, rgba(23,18,15,0) 22%); }}
 .copy {{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); pointer-events:none; }}
 .copy .wrap > * {{ pointer-events:auto; }}
 .copy .inner {{ max-width:470px; transition:opacity .35s, transform .35s; }}
@@ -134,18 +143,18 @@ h1.name {{ font-size:clamp(46px,6.2vw,86px); margin-top:22px; max-width:9ch; }}
 .hint em {{ font-style:normal; width:30px; height:16px; border:1px solid var(--dim); border-radius:999px; position:relative; display:inline-block; }} .hint em::after {{ content:""; position:absolute; left:3px; top:3px; width:8px; height:8px; border-radius:50%; background:var(--red); animation:slide 1.6s ease-in-out infinite; }}
 @keyframes slide {{ 0%,100% {{ transform:translateX(0) }} 50% {{ transform:translateX(14px) }} }}
 @media (max-width:900px) {{
-  .hero {{ height:auto; min-height:0; }} .stage {{ position:relative; height:min(92vw,420px); overflow:hidden; }} .shade {{ background:linear-gradient(0deg, var(--bg) 0%, rgba(23,18,15,0) 30%); }}
+  .hero {{ height:auto; min-height:0; }} .stage {{ position:relative; height:min(108vw,470px); overflow:hidden; }} .shade {{ background:linear-gradient(0deg, var(--bg) 0%, rgba(23,18,15,0) 30%); }}
   .copy {{ position:relative; top:auto; transform:none; padding:8px 0 56px; }} .copy .inner {{ max-width:none; }} .lead {{ min-height:0; }} .vdots {{ display:none; }} .hint {{ bottom:18px; }}
 }}
 @media (prefers-reduced-motion:reduce) {{ .hint em::after {{ animation:none; }} .board.snap {{ transition:none; }} }}
 /* Secciones */
 section.sec {{ padding:110px 0; }}
-.head h2 {{ font-size:clamp(40px,5.4vw,76px); margin-top:14px; }}
+.head h2, h2.hd {{ font-size:clamp(40px,5.4vw,76px); margin-top:14px; }}
 /* Horno */
 .horno {{ background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }}
 .horno .wrap {{ display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center; }}
 .horno p {{ color:var(--muted); font-size:17px; max-width:46ch; margin:22px 0 0; }}
-.stats {{ display:flex; gap:44px; margin-top:38px; flex-wrap:wrap; }} .stats b {{ font-size:44px; font-weight:800; letter-spacing:-.04em; display:block; line-height:1; }} .stats span {{ font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); display:block; margin-top:8px; }}
+.stats {{ display:flex; gap:56px; margin-top:42px; padding-top:28px; border-top:1px solid var(--line); flex-wrap:wrap; }} .stats b {{ font-size:44px; font-weight:800; letter-spacing:-.04em; display:block; line-height:1; }} .stats span {{ font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); display:block; margin-top:8px; }}
 .ember {{ position:relative; aspect-ratio:1; width:min(100%,420px); margin:0 auto; border-radius:50%; background:radial-gradient(circle at 50% 50%, #ffd29a 0%, #ff8a3d 14%, #e24a1e 36%, #7a1e0c 58%, rgba(60,14,6,.35) 72%, transparent 80%); filter:blur(.3px); display:grid; place-items:center; }}
 .ember::before {{ content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 50%, rgba(255,160,80,.35), transparent 60%); animation:glow 3s ease-in-out infinite; }}
 @keyframes glow {{ 0%,100% {{ opacity:.6 }} 50% {{ opacity:1 }} }}
@@ -156,7 +165,7 @@ section.sec {{ padding:110px 0; }}
 .cols + .cols {{ margin-top:48px; padding-top:48px; border-top:1px solid var(--line); }}
 .col ul {{ list-style:none; margin:28px 0 0; padding:0; }}
 .col li {{ display:flex; align-items:center; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); min-width:0; }}
-.col .th {{ width:62px; height:62px; border-radius:50%; object-fit:cover; flex:0 0 62px; }}
+.col .th {{ width:62px; height:62px; border-radius:50%; object-fit:cover; flex:0 0 62px; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)); }} span.th {{ border:1px solid var(--line); }}
 .col .ci {{ flex:1; min-width:0; }} .col .ci b {{ display:block; font-size:19px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }} .col .ci span {{ display:block; color:var(--muted); font-size:14px; margin-top:4px; }}
 .col em {{ font-style:normal; font-weight:800; font-size:17px; letter-spacing:-.02em; white-space:nowrap; }}
 .add {{ width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:transparent; cursor:pointer; font-size:18px; line-height:1; color:var(--ink); flex:0 0 30px; }} .add:hover {{ background:var(--red); border-color:var(--red); }}
@@ -184,9 +193,10 @@ section.sec {{ padding:110px 0; }}
 .drawer h3 {{ font-size:46px; margin-top:16px; }}
 .drawer .d {{ color:#d9cfc4; margin:16px 0 0; font-size:16.5px; }}
 .drawer .lbl {{ margin-top:30px; }} .drawer .chips {{ margin-top:12px; }}
-.sizes {{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }}
 .fine {{ font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin:12px 0 0; line-height:1.6; }}
+.sizes {{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }}
 .sizes button {{ text-align:left; background:#241c18; border:1px solid var(--line); border-radius:14px; padding:16px 18px; cursor:pointer; font-size:16.5px; font-weight:500; display:flex; justify-content:space-between; gap:8px; }}
+@media (max-width:480px) {{ .sizes {{ grid-template-columns:1fr; }} .drawer h3 {{ font-size:38px; }} }}
 .sizes button.on {{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); }} .sizes button small {{ color:var(--muted); }}
 .drawer .btn-red {{ margin-top:34px; width:100%; padding:1.15rem; justify-content:center; }}
 .cart-list {{ list-style:none; margin:24px 0 0; padding:0; }}
@@ -238,7 +248,7 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
 </section>
 
 <section class="sec horno" id="horno"><div class="wrap">
-  <div><h4 class="lbl">El horno</h4><h2 class="hd">Masa estirada a mano. Cada día.</h2><p>Cada pizza se estira a mano buscando el equilibrio entre sabor, textura y calidad del producto. Base de tomate, mozzarella y orégano; encima, sobrasada Can Lao, queso D.O. Mahón-Menorca y lo que pide cada receta.</p>
+  <div><h4 class="lbl">La masa</h4><h2 class="hd">Estirada a mano.<br>Cada día.</h2><p>Cada pizza se estira a mano buscando el equilibrio entre sabor, textura y calidad del producto. Base de tomate, mozzarella y orégano; encima, sobrasada Can Lao, queso D.O. Mahón-Menorca y lo que pide cada receta.</p>
   <div class="stats"><div><b>21</b><span>pizzas artesanas</span></div><div><b>14</b><span>burgers de ternera</span></div><div><b>6</b><span>idiomas en carta</span></div></div></div>
   <div class="ember"><span>Horno · Es Mercadal</span></div>
 </div></section>
@@ -264,7 +274,7 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
 </div></section>
 
 <section class="sec qr"><div class="wrap">
-  <h4 class="lbl">En la mesa</h4><h2>Con un QR, sin descargar nada.</h2>
+  <div class="head"><h4 class="lbl">En la mesa</h4><h2>Con un QR, sin descargar nada.</h2></div>
   <div class="qr-grid">
     <div><b>01</b><p>Escaneas el código de tu mesa y se abre esta misma carta.</p></div>
     <div><b>02</b><p>Eliges, añades al pedido y lo envías. Entra directo en cocina.</p></div>
@@ -308,13 +318,12 @@ footer {{ border-top:1px solid var(--line); padding:48px 0 30px; }}
   function layout(){{
     var S=stage.clientWidth, H=stage.clientHeight, mobile=window.innerWidth<=900;
     var pz, Rp, cx, cy, active;
-    if(mobile){{ pz=Math.min(S*0.7,320); Rp=pz*1.42; active=-90; }}
-    else {{ pz=Math.min(H*0.52,480); Rp=pz*1.3; active=-112; }}
-    var Rb=Rp+pz*0.62, ar=active*Math.PI/180;
-    if(mobile){{ cx=S/2; cy=8+Rb; }} else {{ cy=H*0.07+Rb; cx=S*0.60-Rp*Math.cos(ar); }}
+    if(mobile){{ pz=Math.min(S*0.72,320); Rp=Math.max(S*0.98,pz*1.45); cx=S/2; cy=pz*0.74+Rp; active=-90; }}
+    else {{ pz=Math.min(H*0.6,520); Rp=Math.max(H*1.02,pz*1.6); cx=S*0.74+H*0.06; cy=H*0.59+Rp*0.974; active=-103; }}
+    var Rb=Rp+pz*0.5+pz*(mobile?0.26:0.34);
     G={{pz:pz,Rp:Rp,Rb:Rb,cx:cx,cy:cy,active:active}};
     board.style.width=board.style.height=(2*Rb)+'px'; board.style.left=(cx-Rb)+'px'; board.style.top=(cy-Rb)+'px'; board.style.setProperty('--pz',pz+'px');
-    pzs.forEach(function(el,k){{ var a=k*360/SLOTS*Math.PI/180; el.style.left=(Rb+Rp*Math.cos(a))+'px'; el.style.top=(Rb+Rp*Math.sin(a))+'px'; }});
+    pzs.forEach(function(el,k){{ var a=k*360/SLOTS*Math.PI/180; el.style.left=(Rb+Rp*Math.cos(a))+'px'; el.style.top=(Rb+Rp*Math.sin(a))+'px'; el.style.transform='rotate('+(k*360/SLOTS-active)+'deg)'; }});
     theta=targetFor(slot); apply(false);
   }}
   function slotAngle(k){{ return k*360/SLOTS; }}
